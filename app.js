@@ -1,0 +1,721 @@
+/* Espace — slide animations.
+ *
+ * Each <section data-scene="name"> can have a scene below:
+ *   enter(slide, ctx)               when the slide becomes current
+ *   step(slide, n, ctx, initial)    n = number of visible fragments; initial = true right after enter
+ *   leave(slide)                    when we move away
+ * Timers created through ctx are cleaned up automatically on leave.
+ */
+(() => {
+	const $ = (sel, root = document) => root.querySelector(sel);
+	const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+	const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+	// Groups digits with non-breaking spaces: 2147483647 -> "2 147 483 647"
+	const fmt = (n) => (n < 0 ? "−" : "") + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+	function makeCtx() {
+		const timeouts = new Set();
+		const intervals = new Set();
+		let alive = true;
+		return {
+			timeout(fn, ms) {
+				const id = setTimeout(() => { timeouts.delete(id); if (alive) fn(); }, ms);
+				timeouts.add(id);
+				return id;
+			},
+			interval(fn, ms) {
+				const id = setInterval(() => alive && fn(), ms);
+				intervals.add(id);
+				return id;
+			},
+			clear(id) {
+				clearTimeout(id);
+				clearInterval(id);
+				timeouts.delete(id);
+				intervals.delete(id);
+			},
+			// Runs fn(progress 0..1) over ms milliseconds, then onDone.
+			animate(ms, fn, onDone) {
+				const token = {};
+				this._anim = token;
+				const start = performance.now();
+				const tick = (now) => {
+					if (!alive || this._anim !== token) return;
+					const p = Math.min(1, (now - start) / ms);
+					fn(p);
+					if (p < 1) requestAnimationFrame(tick);
+					else if (onDone) onDone();
+				};
+				requestAnimationFrame(tick);
+			},
+			cancelAnimation() {
+				this._anim = null;
+			},
+			loop(fn) {
+				const tick = (now) => {
+					if (!alive) return;
+					fn(now);
+					requestAnimationFrame(tick);
+				};
+				requestAnimationFrame(tick);
+			},
+			get alive() {
+				return alive;
+			},
+			dispose() {
+				alive = false;
+				timeouts.forEach(clearTimeout);
+				intervals.forEach(clearInterval);
+			},
+		};
+	}
+
+	/* ================================================================ starfield */
+
+	const Stars = (() => {
+		const canvas = document.getElementById("stars");
+		const c = canvas.getContext("2d");
+		let W = 0, H = 0, dpr = 1, mode = "drift", warpUntil = 0;
+		const rnd = Math.random;
+
+		const spawn = (s, far) => {
+			s.x = rnd() * 2 - 1;
+			s.y = rnd() * 2 - 1;
+			s.z = far ? 1 : 0.05 + rnd() * 0.95;
+			s.pz = s.z;
+			s.bit = rnd() < 0.12 ? (rnd() < 0.5 ? "0" : "1") : null;
+			s.sx = rnd();
+			s.sy = rnd();
+			s.sp = 0.4 + rnd() * 0.6;
+			return s;
+		};
+		const stars = Array.from({ length: 420 }, () => spawn({}, false));
+
+		function resize() {
+			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			W = canvas.width = Math.floor(innerWidth * dpr);
+			H = canvas.height = Math.floor(innerHeight * dpr);
+			canvas.style.width = innerWidth + "px";
+			canvas.style.height = innerHeight + "px";
+		}
+		addEventListener("resize", resize);
+		resize();
+
+		function frame(now) {
+			c.clearRect(0, 0, W, H);
+
+			if (mode === "snow") {
+				c.fillStyle = "#fff";
+				for (const s of stars) {
+					s.sy += 0.0009 * s.sp;
+					s.sx += Math.sin(now / 1000 * s.sp + s.x * 10) * 0.0003;
+					if (s.sy > 1.02) { s.sy = -0.02; s.sx = rnd(); }
+					c.globalAlpha = 0.35 + 0.6 * s.sp;
+					c.beginPath();
+					c.arc(s.sx * W, s.sy * H, (1 + 2.5 * s.sp) * dpr, 0, Math.PI * 2);
+					c.fill();
+				}
+				c.globalAlpha = 1;
+				requestAnimationFrame(frame);
+				return;
+			}
+
+			const cx = W / 2, cy = H / 2, scale = Math.max(W, H) * 0.5;
+			const warp = now < warpUntil;
+			const speed = warp ? 0.03 : 0.0009;
+
+			for (const s of stars) {
+				s.pz = s.z;
+				s.z -= speed * s.sp;
+				if (s.z <= 0.01) { spawn(s, true); continue; }
+				const px = cx + (s.x / s.z) * scale;
+				const py = cy + (s.y / s.z) * scale;
+				if (px < -50 || px > W + 50 || py < -50 || py > H + 50) { spawn(s, true); continue; }
+				const a = Math.min(1, (1 - s.z) * 1.4);
+
+				if (warp) {
+					const ox = cx + (s.x / s.pz) * scale, oy = cy + (s.y / s.pz) * scale;
+					c.strokeStyle = `rgba(200, 240, 255, ${a})`;
+					c.lineWidth = 1.5 * dpr;
+					c.beginPath();
+					c.moveTo(ox, oy);
+					c.lineTo(px, py);
+					c.stroke();
+				} else if (s.bit) {
+					c.fillStyle = `rgba(92, 225, 255, ${a * 0.8})`;
+					c.font = `${Math.round((6 + (1 - s.z) * 16) * dpr)}px "Space Mono", monospace`;
+					c.fillText(s.bit, px, py);
+				} else {
+					c.fillStyle = `rgba(255, 255, 255, ${a})`;
+					const r = (0.4 + (1 - s.z) * 1.6) * dpr;
+					c.fillRect(px - r / 2, py - r / 2, r, r);
+				}
+			}
+			requestAnimationFrame(frame);
+		}
+		requestAnimationFrame(frame);
+
+		return {
+			setMode(m) { mode = m || "drift"; },
+			warp(ms) { warpUntil = performance.now() + ms; },
+		};
+	})();
+
+	/* ================================================================ pixel Christmas tree */
+
+	const TREE = [
+		".......y........",
+		"......yyy.......",
+		".......y........",
+		".......g........",
+		"......ggg.......",
+		".....ggrgg......",
+		"....gggggGg.....",
+		"......ggg.......",
+		".....ggggg......",
+		"....rgggGgg.....", // row 9, col 4 = the red ornament highlighted on the slide
+		"...gggggrggg....",
+		"..ggGgggggrgg...",
+		".gggrgggggGggg..",
+		"......bbb.......",
+		"......bbb.......",
+		"................",
+	];
+	const PALETTE = {
+		y: "rgb(255, 214, 60)",
+		g: "rgb(34, 150, 60)",
+		G: "rgb(20, 100, 45)",
+		r: "rgb(220, 40, 50)",
+		b: "rgb(120, 72, 40)",
+	};
+
+	function drawTree(canvas) {
+		const c = canvas.getContext("2d");
+		c.clearRect(0, 0, 16, 16);
+		TREE.forEach((row, y) => {
+			[...row].forEach((ch, x) => {
+				if (PALETTE[ch]) {
+					c.fillStyle = PALETTE[ch];
+					c.fillRect(x, y, 1, 1);
+				}
+			});
+		});
+	}
+
+	/* ================================================================ scenes */
+
+	const scenes = {};
+
+	scenes.title = {
+		step(slide, n, ctx, initial) {
+			if (n >= 1 && !initial) Stars.warp(1400);
+		},
+	};
+
+	/* ---------- one bit */
+	scenes.bit = {
+		step(slide, n) {
+			const on = n >= 1;
+			$(".bulb", slide).classList.toggle("on", on);
+			$(".bit-digit", slide).textContent = on ? "1" : "0";
+		},
+	};
+
+	/* ---------- 8 bits counting 0 → 255 */
+	scenes.byte = {
+		enter(slide) {
+			const row = $(".byte-row", slide);
+			if (!row.children.length) {
+				for (let i = 0; i < 8; i++) {
+					row.insertAdjacentHTML("beforeend", '<div class="cell"><div class="bulb"></div><div class="d">0</div></div>');
+				}
+			}
+		},
+		show(slide, v) {
+			$$(".cell", slide).forEach((cell, i) => {
+				const on = (v >> (7 - i)) & 1;
+				cell.firstChild.classList.toggle("on", !!on);
+				cell.lastChild.textContent = on;
+			});
+			$(".byte-decimal", slide).textContent = v;
+		},
+		step(slide, n, ctx, initial) {
+			const cap = $(".byte-caption", slide);
+			if (n === 0) {
+				ctx.cancelAnimation();
+				this.show(slide, 0);
+				cap.classList.remove("show");
+				return;
+			}
+			if (initial) {
+				this.show(slide, 255);
+				cap.classList.add("show");
+				return;
+			}
+			// accelerate: slow at first so people can follow 1, 2, 3..., then fast
+			ctx.animate(6000, (p) => this.show(slide, Math.floor(255 * p * p * p)), () => cap.classList.add("show"));
+		},
+	};
+
+	/* ---------- pixel tree */
+	scenes.pixels = {
+		enter(slide) {
+			drawTree($("canvas.tree", slide));
+		},
+	};
+
+	/* ---------- odometer 999 997 → 999 999 → 000 000 */
+	scenes.odometer = {
+		DIGIT_H: 180,
+		enter(slide) {
+			const odo = $(".odometer", slide);
+			if (!odo.children.length) {
+				for (let i = 0; i < 6; i++) {
+					const strip = [...Array(11)].map((_, k) => `<span>${k % 10}</span>`).join("");
+					odo.insertAdjacentHTML("beforeend", `<div class="digit"><div class="strip">${strip}</div></div>`);
+				}
+			}
+		},
+		set(slide, digits, instant) {
+			$$(".strip", slide).forEach((strip, i) => {
+				strip.style.transition = instant ? "none" : "";
+				strip.style.transform = `translateY(${-digits[i] * this.DIGIT_H}px)`;
+			});
+		},
+		step(slide, n, ctx, initial) {
+			const odo = $(".odometer", slide);
+			if (n >= 1) {
+				if (initial) this.set(slide, [9, 9, 9, 9, 9, 9], true);
+				// index 10 is the trailing "0" under the "9": rolls forward instead of backward
+				ctx.timeout(() => {
+					this.set(slide, [10, 10, 10, 10, 10, 10]);
+					odo.classList.add("wrapped");
+				}, initial ? 50 : 0);
+				return;
+			}
+			odo.classList.remove("wrapped");
+			if (initial) {
+				this.set(slide, [9, 9, 9, 9, 9, 7], true);
+				ctx.timeout(() => this.set(slide, [9, 9, 9, 9, 9, 8]), 900);
+				ctx.timeout(() => this.set(slide, [9, 9, 9, 9, 9, 9]), 1800);
+			} else {
+				this.set(slide, [9, 9, 9, 9, 9, 9], true);
+			}
+		},
+	};
+
+	/* ---------- Gangnam Style view counter */
+	scenes.gangnam = {
+		MAX: 2147483647,
+		step(slide, n, ctx, initial) {
+			const el = $(".views", slide);
+			if (this.timer) ctx.clear(this.timer);
+			if (n >= 1) {
+				el.textContent = fmt(this.MAX);
+				ctx.timeout(() => {
+					el.textContent = fmt(-this.MAX - 1);
+					el.classList.add("overflow");
+					slide.classList.add("overflowed");
+				}, initial ? 0 : 250);
+				return;
+			}
+			el.classList.remove("overflow");
+			slide.classList.remove("overflowed");
+			if (!initial) {
+				el.textContent = fmt(this.MAX);
+				return;
+			}
+			let v = this.MAX - 47;
+			el.textContent = fmt(v);
+			this.timer = ctx.interval(() => {
+				v++;
+				el.textContent = fmt(v);
+				if (v >= this.MAX) ctx.clear(this.timer);
+			}, 70);
+		},
+	};
+
+	/* ---------- Y2K: "19" fades away, only "99" is stored */
+	scenes.y2k = {
+		step(slide, n) {
+			slide.classList.toggle("cut", n >= 1);
+		},
+	};
+
+	/* ---------- 2038: live 32-bit clock */
+	scenes.y2038 = {
+		MAX: 2147483647,
+		dateFmt: new Intl.DateTimeFormat("fr-CA", {
+			year: "numeric", month: "long", day: "numeric",
+			hour: "2-digit", minute: "2-digit", second: "2-digit",
+			timeZone: "UTC",
+		}),
+		enter(slide) {
+			const box = $(".bits32", slide);
+			if (!box.children.length) {
+				for (let b = 0; b < 4; b++) {
+					box.insertAdjacentHTML("beforeend", `<div class="byte">${'<span class="b"></span>'.repeat(8)}</div>`);
+				}
+				$$(".b", box)[0].classList.add("sign");
+			}
+		},
+		show(slide, t) {
+			const bits = (t >>> 0).toString(2).padStart(32, "0");
+			$$(".b", slide).forEach((el, i) => {
+				el.textContent = bits[i];
+				el.classList.toggle("one", bits[i] === "1");
+			});
+			$(".date-now", slide).textContent = this.dateFmt.format(new Date(t * 1000));
+		},
+		step(slide, n, ctx, initial) {
+			const date = $(".date-now", slide);
+			const cd = $(".countdown", slide);
+			if (this.timer) ctx.clear(this.timer);
+			date.classList.remove("past");
+
+			if (n === 0) {
+				const live = () => {
+					const now = Math.floor(Date.now() / 1000);
+					this.show(slide, now);
+					const left = this.MAX - now;
+					const years = (left / 31557600).toFixed(1).replace(".", ",");
+					cd.textContent = `Encore ${fmt(left)} secondes (≈ ${years} ans)`;
+				};
+				live();
+				this.timer = ctx.interval(live, 250);
+				return;
+			}
+
+			const wrap = () => {
+				this.show(slide, -this.MAX - 1);
+				date.classList.add("past");
+				cd.textContent = "Bienvenue en 1901.";
+			};
+			if (initial) return wrap();
+
+			let t = this.MAX - 5;
+			this.show(slide, t);
+			cd.textContent = "";
+			this.timer = ctx.interval(() => {
+				t++;
+				if (t > this.MAX) {
+					ctx.clear(this.timer);
+					wrap();
+				} else {
+					this.show(slide, t);
+				}
+			}, 800);
+		},
+	};
+
+	/* ---------- Pac-Man level 256: clean left half, garbage right half */
+	scenes.glitch = {
+		enter(slide, ctx) {
+			const canvas = $(".glitch-canvas", slide);
+			const c = canvas.getContext("2d");
+			const W = 1280, H = 720, T = 40;
+			const COLORS = ["#ff4d5e", "#ffc857", "#5ce1ff", "#4dff9a", "#ff7ad9", "#ffffff", "#2e5bff", "#ff8a3d"];
+			const GLYPHS = "ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&@?!=<>";
+
+			// left half: a calm, generic maze
+			c.fillStyle = "#000";
+			c.fillRect(0, 0, W, H);
+			c.strokeStyle = "#2e5bff";
+			c.lineWidth = 6;
+			const block = (x, y, w, h) => {
+				c.beginPath();
+				c.roundRect(x, y, w, h, 12);
+				c.stroke();
+			};
+			block(20, 20, W / 2 - 20, H - 40);
+			for (let gx = 0; gx < 4; gx++) {
+				for (let gy = 0; gy < 4; gy++) {
+					if ((gx + gy) % 3 === 0) continue;
+					block(70 + gx * 140, 70 + gy * 150, 90, 60 + ((gx * gy) % 2) * 50);
+				}
+			}
+			c.fillStyle = "#ffd6b0";
+			for (let x = 45; x < W / 2 - 10; x += 35) {
+				for (let y = 45; y < H - 30; y += 50) {
+					const d = c.getImageData(x, y, 1, 1).data;
+					if (d[2] < 100) c.fillRect(x - 3, y - 3, 6, 6);
+				}
+			}
+
+			// right half: random tiles, constantly changing
+			const garbage = (count) => {
+				for (let i = 0; i < count; i++) {
+					const x = W / 2 + Math.floor(Math.random() * (W / 2 / T)) * T;
+					const y = Math.floor(Math.random() * (H / T)) * T;
+					c.fillStyle = Math.random() < 0.45 ? "#000" : COLORS[(Math.random() * COLORS.length) | 0];
+					c.fillRect(x, y, T, T);
+					if (Math.random() < 0.6) {
+						c.fillStyle = COLORS[(Math.random() * COLORS.length) | 0];
+						c.font = 'bold 32px "Space Mono", monospace';
+						c.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], x + 10, y + 31);
+					}
+				}
+			};
+			garbage(400);
+			ctx.interval(() => garbage(25), 90);
+		},
+	};
+
+	/* ---------- Ariane 5: T+ 37 s, boom */
+	scenes.ariane = {
+		step(slide, n, ctx, initial) {
+			const stage = $(".ariane-stage", slide);
+			const tp = $(".tplus", slide);
+			const label = (s) => `T+ 00:${String(s).padStart(2, "0")}`;
+			ctx.cancelAnimation();
+			if (n === 0) {
+				stage.classList.remove("exploded");
+				tp.textContent = label(0);
+				return;
+			}
+			if (initial) {
+				tp.textContent = label(37);
+				stage.classList.add("exploded");
+				return;
+			}
+			if (stage.classList.contains("exploded")) return;
+			ctx.animate(4000, (p) => { tp.textContent = label(Math.floor(37 * p)); }, () => stage.classList.add("exploded"));
+		},
+	};
+
+	/* ---------- live JPEG "deep fry" */
+	scenes.deepfry = {
+		LEVELS: [
+			{ q: 0.92, passes: 1, label: "92 %" },
+			{ q: 0.4, passes: 1, label: "40 %" },
+			{ q: 0.12, passes: 2, label: "12 %" },
+			{ q: 0.04, passes: 4, label: "4 %" },
+			{ q: 0.02, passes: 10, label: "2 %", fry: true },
+		],
+		loadImage(src) {
+			return new Promise((resolve) => {
+				const img = new Image();
+				img.onload = () => resolve(img);
+				img.src = src;
+			});
+		},
+		async render(slide, n, ctx) {
+			const token = (this.token = {});
+			const level = this.LEVELS[Math.min(n, this.LEVELS.length - 1)];
+			const canvas = $("canvas.fry", slide);
+			const c = canvas.getContext("2d");
+			$(".fry-q", slide).textContent = level.label;
+
+			if (!this.original) this.original = await this.loadImage(window.EARTHRISE_DATA);
+			let img = this.original;
+			let url = "";
+			for (let i = 0; i < level.passes; i++) {
+				c.filter = level.fry && i < 3 ? "saturate(1.6) contrast(1.35)" : "none";
+				c.drawImage(img, 0, 0, canvas.width, canvas.height);
+				url = canvas.toDataURL("image/jpeg", level.q);
+				img = await this.loadImage(url);
+				if (token !== this.token || !ctx.alive) return;
+			}
+			c.filter = "none";
+			c.drawImage(img, 0, 0, canvas.width, canvas.height);
+			const bytes = Math.round(((url.length - url.indexOf(",") - 1) * 3) / 4);
+			$(".fry-size", slide).textContent = `${fmt(Math.round(bytes / 1000))} Ko`;
+		},
+		step(slide, n, ctx) {
+			this.render(slide, n, ctx);
+		},
+	};
+
+	/* ---------- core rope: through = 1, around = 0 */
+	scenes.rope = {
+		BITS: "01011001",
+		enter(slide, ctx) {
+			const svg = $(".rope-svg", slide);
+			const NS = "http://www.w3.org/2000/svg";
+			const cy = 200, rx = 42, ry = 70, under = 330;
+			const xs = [...this.BITS].map((_, i) => 150 + i * 130);
+
+			svg.innerHTML = "";
+			const el = (tag, attrs) => {
+				const e = document.createElementNS(NS, tag);
+				for (const k in attrs) e.setAttribute(k, attrs[k]);
+				svg.appendChild(e);
+				return e;
+			};
+
+			xs.forEach((x) => el("ellipse", { class: "ring", cx: x, cy, rx, ry }));
+
+			let d = `M 40 ${cy} L ${xs[0] - 65} ${cy}`;
+			[...this.BITS].forEach((bit, i) => {
+				const x = xs[i];
+				d += bit === "1"
+					? ` L ${x + 65} ${cy}`
+					: ` C ${x - 40} ${cy} ${x - 55} ${under} ${x} ${under} C ${x + 55} ${under} ${x + 40} ${cy} ${x + 65} ${cy}`;
+			});
+			d += ` L 1160 ${cy}`;
+			const wire = el("path", { class: "wire", d });
+
+			// for the "1"s, redraw the left half of the ring on top so the wire looks like it goes through
+			[...this.BITS].forEach((bit, i) => {
+				if (bit === "1") el("path", { class: "ring", d: `M ${xs[i]} ${cy - ry} A ${rx} ${ry} 0 0 0 ${xs[i]} ${cy + ry}` });
+			});
+			const labels = [...this.BITS].map((bit, i) => {
+				const t = el("text", { class: "bitlabel", x: xs[i], y: 410 });
+				t.textContent = bit;
+				return t;
+			});
+
+			const len = wire.getTotalLength();
+			wire.style.strokeDasharray = len;
+			wire.style.strokeDashoffset = len;
+			const result = $(".rope-result", slide);
+			result.classList.remove("show");
+
+			const DURATION = 4000;
+			ctx.timeout(() => {
+				wire.style.transition = `stroke-dashoffset ${DURATION}ms linear`;
+				wire.style.strokeDashoffset = 0;
+			}, 300);
+			labels.forEach((t, i) => ctx.timeout(() => t.classList.add("show"), 300 + ((xs[i] + 60) / 1160) * DURATION));
+			ctx.timeout(() => result.classList.add("show"), 300 + DURATION + 400);
+		},
+	};
+
+	/* ---------- Margaret Hamilton: type the Apollo comments */
+	scenes.hamilton = {
+		step(slide, n, ctx, initial) {
+			const lines = $$(".terminal .line", slide);
+			if (this.timer) ctx.clear(this.timer);
+			if (n === 0) {
+				lines.forEach((l) => (l.textContent = ""));
+				return;
+			}
+			if (initial) {
+				lines.forEach((l) => (l.textContent = l.dataset.text));
+				return;
+			}
+			let li = 0, ci = 0;
+			lines.forEach((l) => (l.textContent = ""));
+			this.timer = ctx.interval(() => {
+				if (li >= lines.length) return ctx.clear(this.timer);
+				const text = lines[li].dataset.text;
+				lines[li].textContent = text.slice(0, ++ci);
+				if (ci >= text.length) { li++; ci = 0; }
+			}, 40);
+		},
+	};
+
+	/* ---------- floppy stack vs Mount Royal */
+	scenes.floppy = {
+		enter(slide, ctx) {
+			const svg = $(".floppy-svg", slide);
+			const PX_PER_M = 1.25, GROUND = 470;
+			const MOUNT = 233, CROSS = 31, STACK = 290, FLOPPIES = 87000;
+			const peakY = GROUND - MOUNT * PX_PER_M;
+			const crossTop = peakY - CROSS * PX_PER_M;
+
+			svg.innerHTML = `
+				<defs>
+					<pattern id="disks" width="20" height="9" patternUnits="userSpaceOnUse">
+						<rect width="20" height="9" fill="#23283d"/>
+						<rect y="7" width="20" height="2" fill="#5c8dff"/>
+					</pattern>
+				</defs>
+				<path d="M 40 ${GROUND} C 200 ${GROUND - 40} 300 ${peakY + 4} 410 ${peakY} C 520 ${peakY - 4} 640 ${GROUND - 60} 780 ${GROUND} Z" fill="#1d3b2a"/>
+				<line x1="410" y1="${peakY}" x2="410" y2="${crossTop}" stroke="#fff6d8" stroke-width="7"/>
+				<line x1="396" y1="${crossTop + 12}" x2="424" y2="${crossTop + 12}" stroke="#fff6d8" stroke-width="7"/>
+				<text class="label" x="410" y="${crossTop - 50}" text-anchor="middle">Mont Royal</text>
+				<text class="sublabel" x="410" y="${crossTop - 12}" text-anchor="middle">233 m</text>
+				<line x1="0" y1="${GROUND}" x2="1200" y2="${GROUND}" stroke="#3a3f58" stroke-width="3"/>
+				<line class="peakline" x1="410" y1="${peakY}" x2="1120" y2="${peakY}" stroke="#9aa0b8" stroke-width="2" stroke-dasharray="8 10" opacity="0.6"/>
+				<rect class="stack" x="900" width="140" y="${GROUND}" height="0" fill="url(#disks)"/>
+				<text class="label stack-label" x="970" y="${GROUND - 50}" text-anchor="middle">0 m</text>
+				<text class="sublabel stack-sub" x="970" y="${GROUND - 12}" text-anchor="middle">0 disquettes</text>
+			`;
+			const stack = $(".stack", svg), lab = $(".stack-label", svg), sub = $(".stack-sub", svg);
+			ctx.timeout(() => {
+				ctx.animate(4500, (p) => {
+					const m = STACK * ease(p);
+					const h = m * PX_PER_M;
+					stack.setAttribute("y", GROUND - h);
+					stack.setAttribute("height", h);
+					lab.setAttribute("y", GROUND - h - 50);
+					sub.setAttribute("y", GROUND - h - 12);
+					lab.textContent = `${Math.round(m)} m`;
+					sub.textContent = `${fmt(Math.round((FLOPPIES * m) / STACK))} disquettes`;
+				});
+			}, 500);
+		},
+	};
+
+	/* ---------- pigeon vs ADSL */
+	scenes.pigeon = {
+		set(slide, p) {
+			$(".pigeon-fill", slide).style.width = `${100 * p}%`;
+			$(".adsl-fill", slide).style.width = `${4 * p}%`;
+			$(".p1", slide).textContent = `${Math.round(100 * p)} %`;
+			$(".p2", slide).textContent = `${Math.round(4 * p)} %`;
+		},
+		step(slide, n, ctx, initial) {
+			ctx.cancelAnimation();
+			if (n === 0) return this.set(slide, 0);
+			if (initial) return this.set(slide, 1);
+			ctx.animate(5000, (p) => this.set(slide, p));
+		},
+	};
+
+	/* ---------- Noël */
+	scenes.noel = {
+		enter(slide) {
+			drawTree($("canvas.tree", slide));
+		},
+	};
+
+	/* ================================================================ wiring */
+
+	let current = null;
+	const visibleSteps = (slide) => slide.querySelectorAll(".fragment.visible").length;
+
+	function activate(slide) {
+		if (current) {
+			current.ctx.dispose();
+			current.scene?.leave?.(current.slide);
+		}
+		const scene = scenes[slide.dataset.scene];
+		const ctx = makeCtx();
+		current = { slide, scene, ctx };
+		Stars.setMode(slide.dataset.stars);
+		document.getElementById("credit").textContent = slide.dataset.credit || "";
+		scene?.enter?.(slide, ctx);
+		scene?.step?.(slide, visibleSteps(slide), ctx, true);
+	}
+
+	function onFragment() {
+		if (!current) return;
+		current.scene?.step?.(current.slide, visibleSteps(current.slide), current.ctx, false);
+	}
+
+	// YouTube refuses to play embeds on a page opened as a local file (no referrer): skip the video there.
+	if (location.protocol === "file:") {
+		$$("[data-background-iframe]").forEach((s) => s.removeAttribute("data-background-iframe"));
+	}
+
+	Reveal.on("ready", (e) => activate(e.currentSlide));
+	Reveal.on("slidechanged", (e) => activate(e.currentSlide));
+	Reveal.on("fragmentshown", onFragment);
+	Reveal.on("fragmenthidden", onFragment);
+
+	Reveal.initialize({
+		hash: true,
+		width: 1280,
+		height: 720,
+		margin: 0.04,
+		controls: false,
+		progress: true,
+		center: true,
+		transition: "none",
+		backgroundTransition: "fade",
+		plugins: [RevealNotes],
+	});
+})();

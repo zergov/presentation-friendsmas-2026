@@ -5,210 +5,414 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Espace</title>
 
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" />
+
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css" />
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css" />
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/black.css" />
 		<link rel="stylesheet" href="style.css" />
 	</head>
 	<body>
+		<canvas id="stars"></canvas>
+		<div id="credit"></div>
+
 		<div class="reveal">
 			<div class="slides">
 
-				<!-- ============ INTRO ============ -->
+				<!-- ================================================= INTRO -->
 
-				<section>
-					<h1>Espace</h1>
-					<p class="fragment">… de stockage</p>
-					<aside class="notes">Let them think it's about outer space, then reveal.</aside>
+				<section data-scene="title" data-stars="drift">
+					<h1 class="mega">ESPACE</h1>
+					<p class="fragment subtitle mono">… de stockage</p>
+					<aside class="notes">
+						Let them think it's about outer space (the stars help). Then reveal: storage space.
+					</aside>
 				</section>
 
-				<section>
+				<section data-scene="popup">
 					<div class="popup">
-						<strong>Stockage presque plein</strong>
-						<span>Vous pouvez libérer de l'espace…</span>
+						<div class="popup-title">Stockage presque plein</div>
+						<div class="popup-text">Vous pouvez libérer de l'espace en gérant votre stockage.</div>
+						<div class="storage-bar">
+							<span class="seg photos"></span><span class="seg apps"></span><span class="seg msgs"></span><span class="seg sys"></span>
+						</div>
+						<div class="popup-meta mono">127,6 Go sur 128 Go</div>
+						<div class="popup-buttons"><span>Gérer</span><span>OK</span></div>
 					</div>
-					<aside class="notes">Everyone has seen this pop-up 100 times. "Tonight: what's actually taking up all that space?"</aside>
-				</section>
-
-				<!-- ============ THE BASICS ============ -->
-
-				<section>
-					<h2>Le bit et l'octet</h2>
-					<ul class="plain">
-						<li>Un bit = un interrupteur : 0 ou 1</li>
-						<li class="fragment">Comme un cadenas : 1 → 2, 2 → 4, 8 → 256</li>
-						<li class="fragment">8 bits = 1 octet = un nombre de 0 à 255</li>
-					</ul>
 					<aside class="notes">
-						A bit = a light switch, that's all a computer knows.
-						Bike lock: each switch you add doubles the combinations.
-						Octet = 8 switches = 0 to 255. Remember 255, it comes back later.
+						Everyone has seen this 100 times. "Tonight: what is actually taking up all that space?"
 					</aside>
 				</section>
 
-				<section>
-					<h2>Un octet, ça veut dire quoi?</h2>
-					<p class="big mono">89 111 33</p>
-					<div class="r-hstack">
-						<p class="fragment big">Yo!</p>
-						<div class="fragment swatch" style="background: rgb(89, 111, 33)"></div>
+				<!-- ================================================= THE BASICS -->
+
+				<section data-scene="bit">
+					<h2>Un bit</h2>
+					<div class="bit-row">
+						<div class="bulb"></div>
+						<div class="bit-digit mono">0</div>
 					</div>
+					<p class="caption">Un interrupteur. Allumé ou éteint.</p>
+					<span class="fragment" data-step></span>
 					<aside class="notes">
-						Bytes don't mean anything by themselves. We agree on what they mean.
-						As letters (decoder ring table: 89 = Y, 111 = o, 33 = !) → "Yo!".
-						As a color (R, G, B) → olive green. The computer only knows which because we told it.
+						A bit = a light switch. Press once to turn it on. That's ALL a computer knows: on/off, 1/0.
 					</aside>
 				</section>
 
-				<section>
-					<h2>Les couleurs</h2>
-					<div class="r-hstack">
-						<div class="swatch-box"><div class="swatch" style="background: rgb(255, 0, 0)"></div><span class="mono">255 0 0</span></div>
-						<div class="swatch-box"><div class="swatch" style="background: rgb(255, 255, 0)"></div><span class="mono">255 255 0</span></div>
-						<div class="swatch-box"><div class="swatch" style="background: rgb(0, 0, 0); outline: 1px solid #555"></div><span class="mono">0 0 0</span></div>
-						<div class="swatch-box"><div class="swatch" style="background: rgb(255, 255, 255)"></div><span class="mono">255 255 255</span></div>
-						<div class="fragment swatch-box"><div class="swatch" style="background: rgba(255, 0, 0, 0.39)"></div><span class="mono">255 0 0 100</span></div>
-					</div>
-					<p>Rouge, vert, bleu <span class="fragment">… et transparence</span></p>
+				<section data-scene="byte">
+					<h2>8 bits = 1 octet</h2>
+					<div class="byte-row"></div>
+					<div class="byte-decimal mono">0</div>
+					<p class="caption byte-caption">256 possibilités, de 0 à 255</p>
+					<span class="fragment" data-step></span>
 					<aside class="notes">
-						3 bytes = how much red, green, blue light. ~16.7 million colors.
-						4th byte = transparency (alpha), like a tinted window.
-						An image is just a grid of these.
+						Like a bike lock: each switch you add doubles the combinations. Press to count.
+						8 switches = 256 possibilities = 0 to 255. Remember 255, it comes back.
 					</aside>
 				</section>
 
-				<section>
+				<section data-scene="meaning">
+					<h2>Ça veut dire quoi&nbsp;?</h2>
+					<div class="bytes3">
+						<div><span class="mono num">89</span><span class="mono bin">01011001</span></div>
+						<div><span class="mono num">111</span><span class="mono bin">01101111</span></div>
+						<div><span class="mono num">33</span><span class="mono bin">00100001</span></div>
+					</div>
+					<div class="meanings">
+						<div class="fragment meaning">
+							<span class="label">En lettres</span>
+							<span class="yo">Yo!</span>
+						</div>
+						<div class="fragment meaning">
+							<span class="label">En couleur</span>
+							<span class="swatch" style="background: rgb(89, 111, 33)"></span>
+						</div>
+					</div>
+					<aside class="notes">
+						Bytes mean nothing by themselves. We AGREE on what they mean.
+						Letters: a big agreed table (decoder ring): 89 = Y, 111 = o, 33 = !.
+						Color: red 89, green 111, blue 33 = olive green. The computer only knows because we told it.
+					</aside>
+				</section>
+
+				<section data-scene="rgb">
+					<h2>3 octets = 1 couleur</h2>
+					<div class="rgb-stage">
+						<div class="light r"><span class="mono">255 0 0</span></div>
+						<div class="light g"><span class="mono">0 255 0</span></div>
+						<div class="light b"><span class="mono">0 0 255</span></div>
+					</div>
+					<p class="caption">256 × 256 × 256 = <span class="accent">16 777 216</span> couleurs</p>
+					<aside class="notes">
+						Red, green, blue light. Mix them: red + green = yellow, all three = white.
+						A 4th byte can mean transparency (like a tinted window).
+					</aside>
+				</section>
+
+				<section data-scene="pixels">
+					<h2>Une image = une grille de couleurs</h2>
+					<div class="pixel-layout">
+						<div class="tree-wrap">
+							<canvas class="tree" width="16" height="16"></canvas>
+							<div class="pixel-highlight fragment"></div>
+						</div>
+						<div class="zoom fragment">
+							<div class="zoom-swatch"></div>
+							<div class="mono zoom-values">220 40 50</div>
+						</div>
+					</div>
+					<aside class="notes">
+						Zoom into any picture: it's just little squares, 3 bytes each.
+						A 12-megapixel phone photo = 12 million pixels × 3 bytes ≈ 36 MB. Keep that number in mind.
+					</aside>
+				</section>
+
+				<section data-scene="units">
 					<h2>Les unités</h2>
-					<table class="units">
-						<tr><td>Ko</td><td>un paragraphe</td></tr>
-						<tr><td>Mo</td><td>un roman, une photo</td></tr>
-						<tr><td>Go</td><td>un film</td></tr>
-						<tr><td>To</td><td>une vie de photos</td></tr>
-					</table>
-					<aside class="notes">Each unit ≈ 1000× the previous.</aside>
-				</section>
-
-				<section>
-					<h2>Mémoire vive vs stockage</h2>
-					<ul class="plain">
-						<li>Le bureau : petit, rapide, s'efface</li>
-						<li>La garde-robe : grande, plus lente, ça reste</li>
-					</ul>
-					<aside class="notes">RAM = your desk, wiped when you leave. Storage = your closet, stays when power's off. Restarting = clearing the desk.</aside>
-				</section>
-
-				<!-- ============ COUNTER OVERFLOW ============ -->
-
-				<section>
-					<h2>Quand le compteur déborde</h2>
-					<p class="big mono">999 999 <span class="fragment">→ 000 000</span></p>
-					<p>Pas de place pour le chiffre suivant</p>
-					<aside class="notes">Car odometer. The car didn't get younger; there was no room for the next digit. Computers do the same: fixed space for a number → overflow.</aside>
-				</section>
-
-				<section>
-					<h2>Des compteurs pleins</h2>
-					<ul class="plain">
-						<li class="fragment">Gangnam Style : 2 147 483 647 vues</li>
-						<li class="fragment">L'an 2000 : 99 → 00</li>
-						<li class="fragment">Le 19 janvier 2038</li>
-						<li class="fragment">Pac-Man, niveau 256</li>
-						<li class="fragment">Ariane 5 : 37 secondes de vol</li>
-					</ul>
-					<aside class="notes">
-						Gangnam Style: YouTube counter on 4 bytes; moved to 8 bytes in 2014. They upgraded before it actually broke.
-						Y2K: years on 2 digits because memory was expensive. Literally a space problem.
-						2038: Unix time on 4 bytes overflows → computers think it's 1901.
-						Pac-Man: level on 1 byte (max 255). Level 256: half the screen is garbage.
-						Ariane 5 (1996): big number forced into 2 bytes. Exploded after 37 s. ~$370M (verify).
-					</aside>
-				</section>
-
-				<!-- ============ COMPRESSION ============ -->
-
-				<section>
-					<h2>La compression</h2>
-					<p>Une photo : 36 Mo → 3 Mo ?</p>
-					<ul class="plain">
-						<li class="fragment">Sans perte : <span class="mono">aaaaabbb → 5a3b</span></li>
-						<li class="fragment">Avec perte : on jette ce que l'œil ne voit pas</li>
-					</ul>
-					<aside class="notes">
-						12 MP × 3 bytes per pixel ≈ 36 MB, your phone saves ~3 MB. Where did 33 MB go?
-						Lossless (ZIP, PNG): remove repetition. Blue sky = "1000× blue".
-						Lossy (JPEG, MP3, Netflix): throw away what your eye/ear won't notice.
-					</aside>
-				</section>
-
-				<section>
-					<h2>Trop de compression</h2>
-					<div class="placeholder">[même photo, de plus en plus compressée]</div>
-					<aside class="notes">Push it too far → deep-fried meme.</aside>
-				</section>
-
-				<!-- ============ APOLLO ============ -->
-
-				<section>
-					<h2>Un logiciel, c'est une recette</h2>
-					<ul class="plain">
-						<li>Sur un tableau blanc : ça s'efface</li>
-						<li>Dans un cahier : ça reste</li>
-						<li class="fragment">Brodé dans du tissu : pour toujours</li>
-					</ul>
-					<aside class="notes">
-						Software = a list of instructions, the computer is the cook. The recipe has to be written somewhere, as bytes.
-						Whiteboard = RAM, notebook = disk, embroidered = can never be erased... or changed.
-					</aside>
-				</section>
-
-				<section>
-					<h2>Apollo : un logiciel tissé à la main</h2>
-					<div class="placeholder">[photo : mémoire tressée d'Apollo]</div>
-					<ul class="plain">
-						<li>Le fil passe dans l'anneau = 1, autour = 0</li>
-						<li>Tout le programme : 72 Ko</li>
-					</ul>
-					<aside class="notes">
-						Core rope memory. The software WAS the path of the wire.
-						Woven by women from the textile/watch industry. "LOL memory". Took months; no patches.
-						"Rope Mother" was an official title. 72 KB = smaller than one phone photo.
-					</aside>
-				</section>
-
-				<section>
-					<h2>Margaret Hamilton</h2>
-					<div class="placeholder">[photo : Margaret Hamilton et sa pile de code]</div>
-					<p class="mono small">BURN_BABY_BURN · TEMPORARY, I HOPE HOPE HOPE</p>
-					<aside class="notes">Led the software team; the printed code is as tall as her. Real comments from the Apollo source code, on GitHub today.</aside>
-				</section>
-
-				<!-- ============ DATA TAKES PHYSICAL SPACE ============ -->
-
-				<section>
-					<h2>Quand les données prennent de la place</h2>
-					<ul class="plain">
-						<li class="fragment">1956 : 5 Mo = 1 tonne</li>
-						<li class="fragment">Ton cell en disquettes : plus haut que le mont Royal</li>
-						<li class="fragment">Un pigeon plus rapide qu'Internet</li>
-						<li class="fragment">Le trou noir : ½ tonne de disques durs</li>
-					</ul>
-					<aside class="notes">
-						IBM's first hard drive, size of two fridges.
-						128 GB phone ≈ 89,000 floppies ≈ 290 m stack (verify floppy thickness).
-						South Africa 2009: pigeon with a 4 GB card beat the company's internet (verify numbers).
-						Black hole photo 2019: ~5 PB, physically shipped the hard drives.
-					</aside>
-				</section>
-
-				<!-- ============ OUTRO ============ -->
-
-				<section>
-					<div class="popup">
-						<strong>Stockage presque plein</strong>
-						<span>Vous pouvez libérer de l'espace…</span>
+					<div class="units">
+						<div class="fragment"><span class="u">Ko</span><span>un paragraphe</span></div>
+						<div class="fragment"><span class="u">Mo</span><span>une photo</span></div>
+						<div class="fragment"><span class="u">Go</span><span>un film</span></div>
+						<div class="fragment"><span class="u">To</span><span>toutes tes photos, pour la vie</span></div>
 					</div>
-					<p class="fragment">Bon… j'vais effacer des photos.</p>
+					<aside class="notes">Each one is about 1000 times the previous one.</aside>
+				</section>
+
+				<!-- ================================================= COUNTER OVERFLOW -->
+
+				<section data-scene="odometer">
+					<h2>Quand le compteur est plein</h2>
+					<div class="odometer mono"></div>
+					<p class="caption">Pas de place pour le chiffre suivant</p>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Car odometer. Press to roll over. The car didn't get younger, there was just no room for the next digit.
+						Computers reserve a fixed space for numbers. Same thing happens: overflow.
+					</aside>
+				</section>
+
+				<section data-scene="gangnam"
+					data-background-iframe="https://www.youtube-nocookie.com/embed/9bZkp7q19f0?autoplay=1&mute=1&controls=0&loop=1&playlist=9bZkp7q19f0&start=60&rel=0"
+					data-background-opacity="0.35">
+					<h2>Gangnam Style</h2>
+					<div class="views">2 147 483 600</div>
+					<p class="caption">vues</p>
+					<p class="caption overflow-note">Le compteur de YouTube : 4 octets</p>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						YouTube's view counter was 4 bytes: max 2,147,483,647. In 2014 Gangnam Style got close.
+						Press once: +1 view = overflow (that's what a real 4-byte signed counter does).
+						Be honest: YouTube upgraded to 8 bytes BEFORE it actually broke. It was half a joke.
+						Video background only works when served over http (GitHub Pages is fine).
+					</aside>
+				</section>
+
+				<section data-scene="y2k">
+					<h2>Le bogue de l'an 2000</h2>
+					<div class="y2k mono"><span class="century">19</span><span class="yy">99</span></div>
+					<p class="caption y2k-note">Pour sauver de l'espace</p>
+					<span class="fragment" data-step></span>
+					<p class="fragment big-caption">Et après&nbsp;? <span class="mono accent-red">00</span> = 1900&nbsp;?</p>
+					<aside class="notes">
+						In the 60s-70s memory was so expensive that years were stored with 2 digits to SAVE SPACE.
+						Y2K was literally a storage space problem. Billions spent fixing it.
+					</aside>
+				</section>
+
+				<section data-scene="y2038">
+					<h2>Le bogue de 2038</h2>
+					<div class="bits32 mono"></div>
+					<div class="date-now"></div>
+					<p class="caption countdown"></p>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						This is the REAL current time, as many computers store it: seconds since Jan 1 1970, in 4 bytes. Watch the bits tick.
+						Press to fast-forward to January 19, 2038 03:14:07 UTC... and it wraps to December 1901.
+						We'll all still be here. Most systems are being fixed (8 bytes), not all.
+					</aside>
+				</section>
+
+				<section data-scene="glitch" data-background-color="#000">
+					<canvas class="glitch-canvas" width="1280" height="720"></canvas>
+					<div class="glitch-label">
+						<div class="mono">NIVEAU 256</div>
+						<p class="caption">Pac-Man · le niveau est rangé dans 1 octet</p>
+					</div>
+					<aside class="notes">
+						Pac-Man stores the level number in 1 byte (max 255). Reach level 256: the game draws garbage over half the screen.
+						The level can't be finished. It's called the "kill screen".
+					</aside>
+				</section>
+
+				<section data-scene="ariane">
+					<h2>Ariane 5 · 4 juin 1996</h2>
+					<div class="ariane-stage">
+						<div class="tplus mono">T+ 00:00</div>
+						<div class="boom"></div>
+					</div>
+					<span class="fragment" data-step></span>
+					<p class="fragment big-caption">Un nombre trop gros pour sa case</p>
+					<p class="fragment caption">≈ <span class="accent">370 M$ US</span></p>
+					<aside class="notes">
+						Press: launch. A speed value stored on 8 bytes was squeezed into 2 bytes (code reused from Ariane 4, a slower rocket).
+						Overflow, the guidance computer went crazy, rocket self-destructed 37 seconds after liftoff.
+						Cost ~370 M$ US (sources vary, verify).
+					</aside>
+				</section>
+
+				<!-- ================================================= COMPRESSION -->
+
+				<section data-scene="whereto">
+					<div class="huge">36 Mo <span class="accent">→</span> 3 Mo</div>
+					<p class="fragment big-caption">Où sont passés les 33 Mo&nbsp;?</p>
+					<aside class="notes">
+						12 megapixels × 3 bytes = 36 MB. But your phone saves ~3 MB. Where did 33 MB go? Compression.
+					</aside>
+				</section>
+
+				<section data-scene="rle">
+					<h2>Sans perte</h2>
+					<div class="rle mono">
+						<span class="a">a</span><span class="a">a</span><span class="a">a</span><span class="a">a</span><span class="a">a</span><span class="b">b</span><span class="b">b</span><span class="b">b</span>
+					</div>
+					<div class="rle-out mono fragment"><span class="a">5a</span><span class="b">3b</span></div>
+					<p class="fragment caption">Un ciel bleu = « bleu × 1000 »</p>
+					<aside class="notes">
+						Lossless (ZIP, PNG): remove repetition. You get back EXACTLY the same bytes.
+					</aside>
+				</section>
+
+				<section data-scene="deepfry" data-credit="Earthrise, Apollo 8 : NASA / Bill Anders, domaine public">
+					<h2>Avec perte</h2>
+					<div class="fry-layout">
+						<canvas class="fry" width="720" height="720"></canvas>
+						<div class="fry-info">
+							<div class="fry-q">100 %</div>
+							<div class="fry-size"></div>
+							<p class="caption fry-cap">qualité JPEG</p>
+						</div>
+					</div>
+					<span class="fragment" data-step></span>
+					<span class="fragment" data-step></span>
+					<span class="fragment" data-step></span>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Lossy (JPEG, MP3, Netflix): throw away what your eye/ear won't notice. This is compressed LIVE in the browser, sizes are real.
+						Press repeatedly to compress harder. The end result: the "deep-fried meme" look.
+						Photo: Earthrise, Apollo 8, December 24, 1968.
+					</aside>
+				</section>
+
+				<!-- ================================================= APOLLO -->
+
+				<section data-scene="recipe">
+					<h2>Un logiciel, c'est une recette</h2>
+					<div class="recipe">
+						<div class="fragment"><span class="r-name">Tableau blanc</span><span class="r-desc">ça s'efface</span></div>
+						<div class="fragment"><span class="r-name">Cahier</span><span class="r-desc">ça reste</span></div>
+						<div class="fragment"><span class="r-name accent">Brodé dans le tissu</span><span class="r-desc">pour toujours</span></div>
+					</div>
+					<aside class="notes">
+						Software = a list of instructions; the computer is the cook. The recipe has to be written somewhere, as bytes.
+						Whiteboard = RAM (wiped when power is off). Notebook = disk. Embroidered = can never be erased... or changed.
+					</aside>
+				</section>
+
+				<section data-scene="rope-photo" data-background-image="assets/rope-tester.jpg" data-background-size="cover" data-background-opacity="0.55" data-credit="Core rope tester, MIT Instrumentation Lab · Photo : Nova13, CC BY-SA 3.0">
+					<div class="hero-left">
+						<h2>Apollo, 1969</h2>
+						<p class="big-caption">Le logiciel était <span class="accent">tissé à la main</span></p>
+					</div>
+					<aside class="notes">
+						The Apollo Guidance Computer's program was stored in "core rope memory".
+						Woven by women recruited from the textile and watch industries (Raytheon). Engineers called it "LOL memory" (Little Old Ladies).
+						Weaving a program took months. No patches possible. The person in charge of each program was officially the "Rope Mother".
+					</aside>
+				</section>
+
+				<section data-scene="rope">
+					<h2>Dans l'anneau = <span class="accent">1</span> · Autour = <span class="accent-dim">0</span></h2>
+					<svg class="rope-svg" viewBox="0 0 1200 420"></svg>
+					<p class="caption rope-result mono">01011001 = « Y »</p>
+					<aside class="notes">
+						The wire goes THROUGH a ring = 1, AROUND it = 0. The software WAS the path of the wire.
+						This one spells 89 = "Y" (from "Yo!").
+					</aside>
+				</section>
+
+				<section data-scene="hamilton" data-credit="Photo : Draper Laboratory, domaine public (restauration : Adam Cuerden)">
+					<div class="hamilton">
+						<img src="assets/hamilton.jpg" alt="Margaret Hamilton à côté d'une pile de code imprimé" />
+						<div class="hamilton-text">
+							<h2>Margaret Hamilton</h2>
+							<p class="caption">Directrice du logiciel d'Apollo</p>
+							<div class="terminal mono">
+								<div class="line" data-text="BURN_BABY_BURN--MASTER_IGNITION_ROUTINE"></div>
+								<div class="line" data-text="# TEMPORARY, I HOPE HOPE HOPE"></div>
+								<div class="line" data-text="PINBALL_GAME_BUTTONS_AND_LIGHTS"></div>
+							</div>
+						</div>
+					</div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Margaret Hamilton led the Apollo software team. That pile is the printed source code.
+						Press: real names/comments from the Apollo source code, which is on GitHub today.
+					</aside>
+				</section>
+
+				<section data-scene="apollo-size">
+					<p class="label-top">Tout le logiciel d'Apollo</p>
+					<div class="huge accent">72 Ko</div>
+					<p class="fragment big-caption">Ton cell : 128 Go</p>
+					<p class="fragment big-caption">= <span class="accent">1,8 million</span> d'Apollo</p>
+					<aside class="notes">Smaller than one photo on your phone.</aside>
+				</section>
+
+				<!-- ================================================= PHYSICAL SPACE -->
+
+				<section data-scene="ramac" data-background-image="assets/ramac.jpg" data-background-size="cover" data-background-opacity="0.4" data-credit="Photo : U.S. Army, domaine public">
+					<p class="label-top">IBM 350 · 1956</p>
+					<div class="huge">5 Mo</div>
+					<p class="fragment big-caption">≈ <span class="accent">1 tonne</span></p>
+					<aside class="notes">
+						IBM's first hard drive (the cabinet in the middle). 5 MB = about one phone photo. Weighed about a ton, size of two fridges.
+					</aside>
+				</section>
+
+				<section data-scene="floppy">
+					<h2>Ton cell en disquettes</h2>
+					<svg class="floppy-svg" viewBox="0 0 1200 520"></svg>
+					<aside class="notes">
+						128 GB / 1.44 MB ≈ 87,000 floppies. 3.3 mm each ≈ 290 m stack.
+						Mount Royal: 233 m. Even with the cross on top, the stack wins. (Verify floppy thickness.)
+					</aside>
+				</section>
+
+				<section data-scene="pigeon" data-credit="Photo : Hotcatssan, CC BY 4.0">
+					<h2>Afrique du Sud, 2009</h2>
+					<div class="race">
+						<img class="pigeon-img" src="assets/pigeon.jpg" alt="Pigeon en vol" />
+						<div class="race-bars">
+							<div class="race-row"><span class="race-name">Pigeon + carte 4 Go</span><div class="bar"><div class="fill pigeon-fill"></div></div><span class="pct p1">0 %</span></div>
+							<div class="race-row"><span class="race-name">Internet (ADSL)</span><div class="bar"><div class="fill adsl-fill"></div></div><span class="pct p2">0 %</span></div>
+						</div>
+					</div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						A company in South Africa was fed up with its slow internet. They raced a pigeon (Winston) carrying a 4 GB memory card ~80 km
+						against their ADSL line. Press to start the race. By the time the pigeon landed and the data was copied, the internet had sent about 4%. (Verify numbers.)
+					</aside>
+				</section>
+
+				<section data-scene="blackhole" data-credit="Image : Event Horizon Telescope, CC BY 4.0">
+					<div class="bh-layout">
+						<img class="bh-img" src="assets/black-hole.jpg" alt="Le trou noir M87" />
+						<div>
+							<p class="label-top">Le trou noir, 2019</p>
+							<div class="huge accent">5 Po</div>
+							<p class="fragment big-caption nowrap">½ tonne de disques durs</p>
+							<p class="fragment big-caption nowrap">expédiés par colis</p>
+						</div>
+					</div>
+					<aside class="notes">
+						5 petabytes = 5 million GB. Too big for the internet, so they physically shipped the hard drives. Faster than any connection.
+					</aside>
+				</section>
+
+				<!-- ================================================= OUTRO -->
+
+				<section data-scene="popup">
+					<div class="popup">
+						<div class="popup-title">Stockage presque plein</div>
+						<div class="popup-text">Vous pouvez libérer de l'espace en gérant votre stockage.</div>
+						<div class="storage-bar">
+							<span class="seg photos"></span><span class="seg apps"></span><span class="seg msgs"></span><span class="seg sys"></span>
+						</div>
+						<div class="popup-meta mono">127,9 Go sur 128 Go</div>
+						<div class="popup-buttons"><span>Gérer</span><span>OK</span></div>
+					</div>
+					<p class="fragment big-caption">Bon… j'vais effacer des photos.</p>
 					<aside class="notes">Back to the pop-up. Wrap up.</aside>
+				</section>
+
+				<section data-scene="noel" data-stars="snow">
+					<canvas class="tree tree-end" width="16" height="16"></canvas>
+					<h1 class="noel">Joyeux Noël&nbsp;!</h1>
+					<aside class="notes">The tree is the same 16×16 grid of colors from earlier. Snow is falling instead of stars.</aside>
+				</section>
+
+				<section data-scene="credits">
+					<h3>Crédits images</h3>
+					<ul class="credits">
+						<li>Earthrise, Apollo 8 : NASA / Bill Anders, domaine public</li>
+						<li>Core rope tester : Nova13, CC BY-SA 3.0 (Wikimedia Commons)</li>
+						<li>Margaret Hamilton : Draper Laboratory, domaine public (restauration : Adam Cuerden)</li>
+						<li>IBM 305 RAMAC : U.S. Army, domaine public</li>
+						<li>Pigeon : Hotcatssan, CC BY 4.0 (Wikimedia Commons)</li>
+						<li>Trou noir M87 : Event Horizon Telescope, CC BY 4.0</li>
+					</ul>
 				</section>
 
 			</div>
@@ -216,12 +420,7 @@
 
 		<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
-		<script>
-			Reveal.initialize({
-				hash: true,
-				transition: 'none',
-				plugins: [RevealNotes],
-			});
-		</script>
+		<script src="assets/earthrise-data.js"></script>
+		<script src="app.js"></script>
 	</body>
 </html>
