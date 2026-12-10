@@ -1,1 +1,82 @@
 /* Custom styles on top of the reveal.js theme */
+
+.reveal .big {
+	font-size: 2.5em;
+	font-weight: bold;
+	margin: 0.2em 0;
+}
+
+.reveal .mono {
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.reveal .small {
+	font-size: 0.6em;
+}
+
+/* Lists with emoji instead of bullets */
+.reveal ul.plain {
+	list-style: none;
+	margin: 0;
+	display: inline-block;
+	text-align: left;
+}
+
+.reveal ul.plain li {
+	margin: 0.4em 0;
+}
+
+/* Color swatches */
+.reveal .swatch {
+	width: 150px;
+	height: 150px;
+	border-radius: 12px;
+	margin: 0 auto;
+}
+
+.reveal .swatch-box {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.3em;
+	margin: 0.5em;
+	font-size: 0.7em;
+}
+
+/* Units table */
+.reveal table.units {
+	font-size: 1.5em;
+}
+
+.reveal table.units td {
+	border: none;
+	padding: 0.15em 0.8em;
+}
+
+/* Fake phone pop-up */
+.reveal .popup {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.3em;
+	padding: 1em 1.5em;
+	border-radius: 20px;
+	background: #2c2c2e;
+	color: #fff;
+	font-size: 0.9em;
+	text-align: left;
+}
+
+.reveal .popup span {
+	font-size: 0.7em;
+	color: #aaa;
+}
+
+/* Placeholder for images to add later */
+.reveal .placeholder {
+	display: inline-block;
+	padding: 2em 3em;
+	border: 3px dashed #666;
+	border-radius: 12px;
+	color: #888;
+	font-size: 0.7em;
+}

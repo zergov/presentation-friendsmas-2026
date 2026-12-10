@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,19 +13,204 @@
 	<body>
 		<div class="reveal">
 			<div class="slides">
+
+				<!-- ============ INTRO ============ -->
+
 				<section>
 					<h1>Espace</h1>
-					<aside class="notes">Speaker notes go here (press S).</aside>
+					<p class="fragment">… de stockage</p>
+					<aside class="notes">Let them think it's about outer space, then reveal.</aside>
 				</section>
 
 				<section>
-					<h2>Slide 2</h2>
-					<p class="fragment">Appears on the next key press</p>
+					<div class="popup">
+						<strong>Stockage presque plein</strong>
+						<span>Vous pouvez libérer de l'espace…</span>
+					</div>
+					<aside class="notes">Everyone has seen this pop-up 100 times. "Tonight: what's actually taking up all that space?"</aside>
+				</section>
+
+				<!-- ============ THE BASICS ============ -->
+
+				<section>
+					<h2>Le bit et l'octet</h2>
+					<ul class="plain">
+						<li>💡 Un bit = un interrupteur : 0 ou 1</li>
+						<li class="fragment">🔒 Comme un cadenas : 1 → 2, 2 → 4, 8 → 256</li>
+						<li class="fragment">8 bits = 1 octet = un nombre de 0 à 255</li>
+					</ul>
+					<aside class="notes">
+						A bit = a light switch, that's all a computer knows.
+						Bike lock: each switch you add doubles the combinations.
+						Octet = 8 switches = 0 to 255. Remember 255, it comes back later.
+					</aside>
 				</section>
 
 				<section>
-					<h2>Slide 3</h2>
+					<h2>Un octet, ça veut dire quoi?</h2>
+					<p class="big mono">89 111 33</p>
+					<div class="r-hstack">
+						<p class="fragment big">Yo!</p>
+						<div class="fragment swatch" style="background: rgb(89, 111, 33)"></div>
+					</div>
+					<aside class="notes">
+						Bytes don't mean anything by themselves. We agree on what they mean.
+						As letters (decoder ring table: 89 = Y, 111 = o, 33 = !) → "Yo!".
+						As a color (R, G, B) → olive green. The computer only knows which because we told it.
+					</aside>
 				</section>
+
+				<section>
+					<h2>Les couleurs</h2>
+					<div class="r-hstack">
+						<div class="swatch-box"><div class="swatch" style="background: rgb(255, 0, 0)"></div><span class="mono">255 0 0</span></div>
+						<div class="swatch-box"><div class="swatch" style="background: rgb(255, 255, 0)"></div><span class="mono">255 255 0</span></div>
+						<div class="swatch-box"><div class="swatch" style="background: rgb(0, 0, 0); outline: 1px solid #555"></div><span class="mono">0 0 0</span></div>
+						<div class="swatch-box"><div class="swatch" style="background: rgb(255, 255, 255)"></div><span class="mono">255 255 255</span></div>
+						<div class="fragment swatch-box"><div class="swatch" style="background: rgba(255, 0, 0, 0.39)"></div><span class="mono">255 0 0 100</span></div>
+					</div>
+					<p>Rouge, vert, bleu <span class="fragment">… et transparence</span></p>
+					<aside class="notes">
+						3 bytes = how much red, green, blue light. ~16.7 million colors.
+						4th byte = transparency (alpha), like a tinted window.
+						An image is just a grid of these.
+					</aside>
+				</section>
+
+				<section>
+					<h2>Les unités</h2>
+					<table class="units">
+						<tr><td>Ko</td><td>📄 un paragraphe</td></tr>
+						<tr><td>Mo</td><td>📚 un roman, une photo</td></tr>
+						<tr><td>Go</td><td>🎬 un film</td></tr>
+						<tr><td>To</td><td>📸 une vie de photos</td></tr>
+					</table>
+					<aside class="notes">Each unit ≈ 1000× the previous.</aside>
+				</section>
+
+				<section>
+					<h2>Mémoire vive vs stockage</h2>
+					<ul class="plain">
+						<li>🗒️ Le bureau : petit, rapide, s'efface</li>
+						<li>🗄️ La garde-robe : grande, plus lente, ça reste</li>
+					</ul>
+					<aside class="notes">RAM = your desk, wiped when you leave. Storage = your closet, stays when power's off. Restarting = clearing the desk.</aside>
+				</section>
+
+				<!-- ============ COUNTER OVERFLOW ============ -->
+
+				<section>
+					<h2>Quand le compteur déborde</h2>
+					<p class="big mono">999 999 <span class="fragment">→ 000 000</span></p>
+					<p>Pas de place pour le chiffre suivant</p>
+					<aside class="notes">Car odometer. The car didn't get younger; there was no room for the next digit. Computers do the same: fixed space for a number → overflow.</aside>
+				</section>
+
+				<section>
+					<h2>Des compteurs pleins</h2>
+					<ul class="plain">
+						<li class="fragment">🕺 Gangnam Style : 2 147 483 647 vues</li>
+						<li class="fragment">💥 L'an 2000 : 99 → 00</li>
+						<li class="fragment">⏳ Le 19 janvier 2038</li>
+						<li class="fragment">👾 Pac-Man, niveau 256</li>
+						<li class="fragment">🚀 Ariane 5 : 37 secondes de vol</li>
+					</ul>
+					<aside class="notes">
+						Gangnam Style: YouTube counter on 4 bytes; moved to 8 bytes in 2014. ⚠️ They upgraded before it actually broke.
+						Y2K: years on 2 digits because memory was expensive. Literally a space problem.
+						2038: Unix time on 4 bytes overflows → computers think it's 1901.
+						Pac-Man: level on 1 byte (max 255). Level 256: half the screen is garbage.
+						Ariane 5 (1996): big number forced into 2 bytes. Exploded after 37 s. ~$370M (verify).
+					</aside>
+				</section>
+
+				<!-- ============ COMPRESSION ============ -->
+
+				<section>
+					<h2>La compression</h2>
+					<p>Une photo : 36 Mo → 3 Mo ?</p>
+					<ul class="plain">
+						<li class="fragment">Sans perte : <span class="mono">aaaaabbb → 5a3b</span></li>
+						<li class="fragment">Avec perte : on jette ce que l'œil ne voit pas</li>
+					</ul>
+					<aside class="notes">
+						12 MP × 3 bytes per pixel ≈ 36 MB, your phone saves ~3 MB. Where did 33 MB go?
+						Lossless (ZIP, PNG): remove repetition. Blue sky = "1000× blue".
+						Lossy (JPEG, MP3, Netflix): throw away what your eye/ear won't notice.
+					</aside>
+				</section>
+
+				<section>
+					<h2>Trop de compression</h2>
+					<div class="placeholder">[même photo, de plus en plus compressée]</div>
+					<aside class="notes">Push it too far → deep-fried meme.</aside>
+				</section>
+
+				<!-- ============ APOLLO ============ -->
+
+				<section>
+					<h2>Un logiciel, c'est une recette</h2>
+					<ul class="plain">
+						<li>🗒️ Sur un tableau blanc : ça s'efface</li>
+						<li>📓 Dans un cahier : ça reste</li>
+						<li class="fragment">🧵 Brodé dans du tissu : pour toujours</li>
+					</ul>
+					<aside class="notes">
+						Software = a list of instructions, the computer is the cook. The recipe has to be written somewhere, as bytes.
+						Whiteboard = RAM, notebook = disk, embroidered = can never be erased... or changed.
+					</aside>
+				</section>
+
+				<section>
+					<h2>Apollo : un logiciel tissé à la main</h2>
+					<div class="placeholder">[photo : mémoire tressée d'Apollo]</div>
+					<ul class="plain">
+						<li>Le fil passe dans l'anneau = 1, autour = 0</li>
+						<li>Tout le programme : 72 Ko</li>
+					</ul>
+					<aside class="notes">
+						Core rope memory. The software WAS the path of the wire.
+						Woven by women from the textile/watch industry. "LOL memory". Took months; no patches.
+						"Rope Mother" was an official title. 72 KB = smaller than one phone photo.
+					</aside>
+				</section>
+
+				<section>
+					<h2>Margaret Hamilton</h2>
+					<div class="placeholder">[photo : Margaret Hamilton et sa pile de code]</div>
+					<p class="mono small">BURN_BABY_BURN · TEMPORARY, I HOPE HOPE HOPE</p>
+					<aside class="notes">Led the software team; the printed code is as tall as her. Real comments from the Apollo source code, on GitHub today.</aside>
+				</section>
+
+				<!-- ============ DATA TAKES PHYSICAL SPACE ============ -->
+
+				<section>
+					<h2>Quand les données prennent de la place</h2>
+					<ul class="plain">
+						<li class="fragment">🗄️ 1956 : 5 Mo = 1 tonne</li>
+						<li class="fragment">💾 Ton cell en disquettes : plus haut que le mont Royal</li>
+						<li class="fragment">🐦 Un pigeon plus rapide qu'Internet</li>
+						<li class="fragment">🕳️ Le trou noir : ½ tonne de disques durs</li>
+					</ul>
+					<aside class="notes">
+						IBM's first hard drive, size of two fridges.
+						128 GB phone ≈ 89,000 floppies ≈ 290 m stack (verify floppy thickness).
+						South Africa 2009: pigeon with a 4 GB card beat the company's internet (verify numbers).
+						Black hole photo 2019: ~5 PB, physically shipped the hard drives.
+					</aside>
+				</section>
+
+				<!-- ============ OUTRO ============ -->
+
+				<section>
+					<div class="popup">
+						<strong>Stockage presque plein</strong>
+						<span>Vous pouvez libérer de l'espace…</span>
+					</div>
+					<p class="fragment">Bon… j'vais effacer des photos.</p>
+					<aside class="notes">Back to the pop-up. Wrap up.</aside>
+				</section>
+
 			</div>
 		</div>
 
