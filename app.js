@@ -294,6 +294,32 @@
 		},
 	};
 
+	/* ---------- time: a counter of seconds since 1970 */
+	scenes.time = {
+		dateFmt: new Intl.DateTimeFormat("fr-CA", {
+			year: "numeric", month: "long", day: "numeric",
+			hour: "2-digit", minute: "2-digit", second: "2-digit",
+		}),
+		enter(slide, ctx) {
+			let last = null;
+			const tick = () => {
+				const now = Math.floor(Date.now() / 1000);
+				if (now === last) return;
+				$(".clock", slide).textContent = this.dateFmt.format(new Date(now * 1000));
+				$(".unix-val", slide).textContent = fmt(now);
+				if (last !== null) {
+					const p = $(".plus1", slide);
+					p.classList.remove("go");
+					void p.offsetWidth; // restart the CSS animation
+					p.classList.add("go");
+				}
+				last = now;
+			};
+			tick();
+			ctx.interval(tick, 100);
+		},
+	};
+
 	/* ---------- pixel tree */
 	scenes.pixels = {
 		enter(slide) {

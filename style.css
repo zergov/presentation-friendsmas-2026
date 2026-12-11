@@ -458,6 +458,44 @@
 	background: #000;
 }
 
+/* ---------------------------------------------------------- time as a counter */
+
+.reveal .clock {
+	font-size: 56px;
+	font-weight: 700;
+}
+
+.unix {
+	margin-top: 40px;
+}
+
+.reveal .unix-num {
+	position: relative;
+	display: inline-block;
+	font-size: 120px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--cyan);
+}
+
+.reveal .plus1 {
+	position: absolute;
+	right: -100px;
+	top: 0;
+	font-size: 48px;
+	color: var(--amber);
+	opacity: 0;
+}
+
+.reveal .plus1.go {
+	animation: plus1 0.9s ease-out;
+}
+
+@keyframes plus1 {
+	0% { opacity: 1; transform: translateY(20px); }
+	100% { opacity: 0; transform: translateY(-30px); }
+}
+
 /* ---------------------------------------------------------- RGB lights */
 
 .rgb-stage {

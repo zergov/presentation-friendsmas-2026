@@ -179,6 +179,22 @@
 					</aside>
 				</section>
 
+				<section data-scene="time">
+					<h2>Le temps</h2>
+					<div class="clock"></div>
+					<div class="fragment unix">
+						<div class="unix-num mono"><span class="unix-val"></span><span class="plus1">+1</span></div>
+						<p class="caption">secondes depuis le 1<sup>er</sup> janvier 1970</p>
+					</div>
+					<p class="fragment big-caption">Un compteur : <span class="accent">+1</span> chaque seconde</p>
+					<aside class="notes">
+						How do you store time with bytes? You don't store "December 12". This is the real time right now.
+						Click: for a computer, time is just a number. The number of seconds since January 1st 1970, midnight (an arbitrary date programmers picked). This is the real number, live.
+						Click: it's a counter. Every second: +1. That's it.
+						Counters are everywhere: YouTube views, likes, your car's odometer... But a counter lives in a fixed number of bytes. So what happens when it's full?
+					</aside>
+				</section>
+
 				<section data-visibility="hidden" data-scene="pixels">
 					<h2>Une image = une grille de couleurs</h2>
 					<div class="pixel-layout">
@@ -257,7 +273,7 @@
 					<p class="caption countdown"></p>
 					<span class="fragment" data-step></span>
 					<aside class="notes">
-						This is the REAL current time, as many computers store it: seconds since Jan 1 1970, in 4 bytes. Watch the bits tick.
+						The time counter from earlier (seconds since Jan 1 1970), now shown as the 4 bytes it's stored in. Watch the bits tick.
 						Press to fast-forward to January 19, 2038 03:14:07 UTC... and it wraps to December 1901.
 						We'll all still be here. Most systems are being fixed (8 bytes), not all.
 					</aside>
