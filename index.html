@@ -116,35 +116,35 @@
 					<div class="uses">
 						<div class="fragment use">
 							<span class="use-label">Un nombre</span>
-							<span class="mono use-bytes">01101100</span>
+							<span class="mono use-bytes">01001100</span>
 							<span class="use-arrow accent">→</span>
-							<span class="mono use-out">108</span>
+							<span class="mono use-out">76</span>
 						</div>
 						<div class="fragment use">
 							<span class="use-label">Une lettre</span>
-							<span class="mono use-bytes">01101100</span>
+							<span class="mono use-bytes">01001100</span>
 							<span class="use-arrow accent">→</span>
-							<span class="use-out">l</span>
+							<span class="use-out">L</span>
 						</div>
 						<div class="fragment use">
 							<span class="use-label">Une phrase</span>
-							<span class="mono use-bytes">01101100 01101111 01101100</span>
+							<span class="mono use-bytes">01001100 01001111 01001100</span>
 							<span class="use-arrow accent">→</span>
-							<span class="use-out">lol</span>
+							<span class="use-out">LOL</span>
 						</div>
 						<div class="fragment use">
 							<span class="use-label">Une couleur</span>
-							<span class="mono use-bytes">01101100 01101111 01101100</span>
+							<span class="mono use-bytes">01001100 01001111 01001100</span>
 							<span class="use-arrow accent">→</span>
-							<div class="use-swatch" style="background-color: rgb(108, 111, 108)"></div>
+							<div class="use-swatch" style="background-color: rgb(76, 79, 76)"></div>
 						</div>
 					</div>
 					<aside class="notes">
 						Same bytes, different meaning. The bytes don't know what they are: we AGREE on what they mean.
-						Number: 01101100 is just 108.
-						Letter: there's a big agreed table (a decoder ring) where 108 = "l".
-						Sentence: letters in a row, 1 byte each. 108, 111, 108 = "lol".
-						Colour: the same 3 bytes read as red 108, green 111, blue 108 = grey. 256 × 256 × 256 ≈ 16.7 million colours.
+						Number: 01001100 is just 76.
+						Letter: there's a big agreed table (a decoder ring) where 76 = "L".
+						Sentence: letters in a row, 1 byte each. 76, 79, 76 = "LOL".
+						Colour: the same 3 bytes read as red 76, green 79, blue 76 = dark grey. 256 × 256 × 256 ≈ 16.7 million colours.
 						A photo is just millions of these colours: a 12-megapixel phone photo ≈ 36 MB. Keep that number in mind.
 					</aside>
 				</section>
