@@ -301,10 +301,21 @@
 			hour: "2-digit", minute: "2-digit", second: "2-digit",
 		}),
 		enter(slide, ctx) {
+			const box = $(".bits32", slide);
+			if (!box.children.length) {
+				for (let b = 0; b < 4; b++) {
+					box.insertAdjacentHTML("beforeend", `<div class="byte">${'<span class="b"></span>'.repeat(8)}</div>`);
+				}
+			}
 			let last = null;
 			const tick = () => {
 				const now = Math.floor(Date.now() / 1000);
 				if (now === last) return;
+				const bits = (now >>> 0).toString(2).padStart(32, "0");
+				$$(".b", box).forEach((el, i) => {
+					el.textContent = bits[i];
+					el.classList.toggle("one", bits[i] === "1");
+				});
 				$(".clock", slide).textContent = this.dateFmt.format(new Date(now * 1000));
 				$(".unix-val", slide).textContent = fmt(now);
 				if (last !== null) {
