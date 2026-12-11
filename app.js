@@ -368,10 +368,10 @@
 				const next = this.digitsOf(++v);
 				// a 9 -> 0 rolls forward onto the trailing "0" (index 10), then snaps back to the real 0
 				const carry = next.map((d, i) => d === 0 && prev[i] === 9);
-				this.set(slide, next.map((d, i) => (carry[i] ? 10 : d)), false, 350);
-				if (carry.some(Boolean)) ctx.timeout(() => this.set(slide, next, true), 400);
+				this.set(slide, next.map((d, i) => (carry[i] ? 10 : d)), false, 700);
+				if (carry.some(Boolean)) ctx.timeout(() => this.set(slide, next, true), 750);
 				if (v >= 999999) ctx.clear(this.timer);
-			}, 450);
+			}, 1500);
 		},
 		step(slide, n, ctx, initial) {
 			const odo = $(".odometer", slide);
