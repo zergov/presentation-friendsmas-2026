@@ -254,7 +254,7 @@
 				return;
 			}
 			// accelerate: slow at first so people can follow 1, 2, 3..., then fast
-			ctx.animate(6000, (p) => this.show(slide, Math.floor(255 * p * p * p)), () => cap.classList.add("show"));
+			ctx.animate(12000, (p) => this.show(slide, Math.floor(255 * p * p)), () => cap.classList.add("show"));
 		},
 	};
 
