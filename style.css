@@ -383,29 +383,43 @@
 .word {
 	display: flex;
 	justify-content: center;
-	gap: 90px;
+	gap: 14px;
 }
 
 .word > div {
+	width: 92px;
+	padding: 14px 0;
+	border-radius: 14px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	gap: 6px;
 }
 
 .reveal .word .wl {
-	font-size: 200px;
+	font-size: 110px;
 	font-weight: 700;
 	line-height: 1;
 }
 
 .reveal .word .wn {
-	font-size: 56px;
+	font-size: 40px;
 	color: var(--cyan);
 }
 
 .reveal .word .wb {
-	font-size: 30px;
+	font-size: 16px;
 	color: var(--dim);
+}
+
+/* the space is a number too */
+.word > .space {
+	background: rgba(92, 225, 255, 0.12);
+	box-shadow: inset 0 0 0 3px var(--cyan);
+}
+
+.reveal .word .space .wl {
+	color: var(--cyan);
 }
 
 /* ---------------------------------------------------------- a colour (mixing light) */
