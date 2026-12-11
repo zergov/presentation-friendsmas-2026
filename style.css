@@ -321,17 +321,6 @@
 	border-radius: 24px;
 }
 
-/* ---------------------------------------------------------- a number */
-
-.reveal .places .pv {
-	font-size: 30px;
-	color: var(--dim);
-}
-
-.reveal .places .cell.on .pv {
-	color: var(--amber);
-}
-
 /* ---------------------------------------------------------- a letter (ASCII table) */
 
 .ascii {
