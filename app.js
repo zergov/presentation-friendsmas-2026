@@ -341,6 +341,8 @@
 	/* ---------- odometer 999 997 → 999 999 → 000 000 */
 	scenes.odometer = {
 		DIGIT_H: 180,
+		START: 999983,
+		digitsOf: (v) => String(v).padStart(6, "0").split("").map(Number),
 		enter(slide) {
 			const odo = $(".odometer", slide);
 			if (!odo.children.length) {
@@ -350,14 +352,30 @@
 				}
 			}
 		},
-		set(slide, digits, instant) {
+		// ms: transition length; omit to use the CSS one (slow roll-over)
+		set(slide, digits, instant, ms) {
 			$$(".strip", slide).forEach((strip, i) => {
-				strip.style.transition = instant ? "none" : "";
+				strip.style.transition = instant ? "none" : ms ? `transform ${ms}ms cubic-bezier(0.5, 0, 0.3, 1)` : "";
 				strip.style.transform = `translateY(${-digits[i] * this.DIGIT_H}px)`;
 			});
 		},
+		// count up one by one from START to 999999, carrying like a real odometer
+		count(slide, ctx) {
+			let v = this.START;
+			this.set(slide, this.digitsOf(v), true);
+			this.timer = ctx.interval(() => {
+				const prev = this.digitsOf(v);
+				const next = this.digitsOf(++v);
+				// a 9 -> 0 rolls forward onto the trailing "0" (index 10), then snaps back to the real 0
+				const carry = next.map((d, i) => d === 0 && prev[i] === 9);
+				this.set(slide, next.map((d, i) => (carry[i] ? 10 : d)), false, 350);
+				if (carry.some(Boolean)) ctx.timeout(() => this.set(slide, next, true), 400);
+				if (v >= 999999) ctx.clear(this.timer);
+			}, 450);
+		},
 		step(slide, n, ctx, initial) {
 			const odo = $(".odometer", slide);
+			if (this.timer) ctx.clear(this.timer);
 			if (n >= 1) {
 				if (initial) this.set(slide, [9, 9, 9, 9, 9, 9], true);
 				// index 10 is the trailing "0" under the "9": rolls forward instead of backward
@@ -368,13 +386,8 @@
 				return;
 			}
 			odo.classList.remove("wrapped");
-			if (initial) {
-				this.set(slide, [9, 9, 9, 9, 9, 7], true);
-				ctx.timeout(() => this.set(slide, [9, 9, 9, 9, 9, 8]), 900);
-				ctx.timeout(() => this.set(slide, [9, 9, 9, 9, 9, 9]), 1800);
-			} else {
-				this.set(slide, [9, 9, 9, 9, 9, 9], true);
-			}
+			if (initial) this.count(slide, ctx);
+			else this.set(slide, [9, 9, 9, 9, 9, 9], true);
 		},
 	};
 
