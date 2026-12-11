@@ -164,20 +164,16 @@
 					<h2>Une couleur</h2>
 					<div class="mix">
 						<div class="channels">
-							<div class="ch r"><span class="ch-name">Rouge</span><span class="mono ch-bin">01001100</span><span class="mono ch-val">76</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
-							<div class="ch g"><span class="ch-name">Vert</span><span class="mono ch-bin">01001111</span><span class="mono ch-val">79</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
-							<div class="ch b"><span class="ch-name">Bleu</span><span class="mono ch-bin">01001100</span><span class="mono ch-val">76</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
+							<div class="ch r"><span class="ch-name">Rouge</span><span class="mono ch-bin">11111111</span><span class="mono ch-val">255</span><div class="ch-bar"><div class="ch-fill" style="width: 100%"></div></div></div>
+							<div class="ch g"><span class="ch-name">Vert</span><span class="mono ch-bin">00000000</span><span class="mono ch-val">0</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
+							<div class="ch b"><span class="ch-name">Bleu</span><span class="mono ch-bin">00000000</span><span class="mono ch-val">0</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
 						</div>
-						<div class="mix-stage"><div class="mlight r"></div><div class="mlight g"></div><div class="mlight b"></div></div>
+						<div class="mix-swatch" style="background: rgb(255, 0, 0)"></div>
 					</div>
-					<span class="fragment" data-step></span>
-					<span class="fragment" data-step></span>
 					<p class="fragment big-caption">256 × 256 × 256 = <span class="accent">16 777 216</span> couleurs</p>
 					<aside class="notes">
-						Same 3 bytes as "LOL", but now each byte is the brightness of one light: red, green, blue. 0 = off, 255 = full.
-						Where the lights overlap, they mix. "LOL" as a colour is a dark grey.
-						Click: all three at full. Red + green = yellow, green + blue = cyan, red + blue = magenta, all three = white. Light mixes differently than paint.
-						Click: random colours. Every combination of the 3 bytes is a different colour.
+						A colour = 3 bytes: how much red, how much green, how much blue light. 0 = off, 255 = full.
+						Watch it loop: red, green, blue, then mixes. Red + green = yellow, red + blue = pink, all three = white, none = black. Light mixes differently than paint.
 						Click: 256 × 256 × 256 = 16.7 million colours.
 						A photo is just millions of these colours: a 12-megapixel phone photo ≈ 36 MB. Keep that number in mind.
 					</aside>

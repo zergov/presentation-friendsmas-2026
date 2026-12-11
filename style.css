@@ -450,25 +450,13 @@
 .ch.g .ch-fill { background: #0f0; }
 .ch.b .ch-fill { background: #2a5cff; }
 
-.mix-stage {
-	position: relative;
-	width: 400px;
-	height: 370px;
-	isolation: isolate;
-}
-
-.mlight {
-	position: absolute;
-	width: 230px;
-	height: 230px;
-	border-radius: 50%;
-	mix-blend-mode: screen;
+.mix-swatch {
+	width: 300px;
+	height: 300px;
+	border-radius: 28px;
+	border: 3px solid #3a3d4d;
 	background: #000;
 }
-
-.mlight.r { left: 25px; top: 0; }
-.mlight.g { left: 145px; top: 0; }
-.mlight.b { left: 85px; top: 110px; }
 
 /* ---------------------------------------------------------- RGB lights */
 

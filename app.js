@@ -265,47 +265,32 @@
 		},
 	};
 
-	/* ---------- a colour: 3 bytes = 3 lights (red, green, blue) */
+	/* ---------- a colour: 3 bytes = red, green, blue */
 	scenes.colour = {
-		LOL: [76, 79, 76],
-		FULL: [255, 255, 255],
-		random: () => [0, 1, 2].map(() => Math.floor(Math.random() * 256)),
+		// red, green, blue, yellow, pink, white, black
+		SEQ: [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0], [255, 0, 255], [255, 255, 255], [0, 0, 0]],
 		set(slide, rgb) {
 			const rows = $$(".ch", slide);
-			const lights = $$(".mlight", slide);
 			this.cur = rgb.map((v) => Math.round(v));
 			this.cur.forEach((v, i) => {
 				$(".ch-bin", rows[i]).textContent = v.toString(2).padStart(8, "0");
 				$(".ch-val", rows[i]).textContent = v;
 				$(".ch-fill", rows[i]).style.width = `${(100 * v) / 255}%`;
-				const c = [0, 0, 0];
-				c[i] = v;
-				lights[i].style.background = `rgb(${c.join(", ")})`;
 			});
+			$(".mix-swatch", slide).style.background = `rgb(${this.cur.join(", ")})`;
 		},
-		tween(slide, ctx, to, ms) {
-			const from = this.cur.slice();
-			ctx.animate(ms, (p) => {
-				const e = ease(p);
-				this.set(slide, from.map((f, i) => f + (to[i] - f) * e));
-			});
-		},
-		step(slide, n, ctx, initial) {
-			if (this.timer) ctx.clear(this.timer);
-			this.timer = null;
-			ctx.cancelAnimation();
-			if (n >= 2) {
-				// click 2+: cycle through random colours
-				if (initial) this.set(slide, this.random());
-				const next = () => this.tween(slide, ctx, this.random(), 700);
-				if (!initial) next();
-				this.timer = ctx.interval(next, 1600);
-				return;
-			}
-			// click 0: the "LOL" bytes; click 1: all lights at full
-			const target = n === 0 ? this.LOL : this.FULL;
-			if (initial) this.set(slide, target);
-			else this.tween(slide, ctx, target, 1200);
+		enter(slide, ctx) {
+			let i = 0;
+			this.set(slide, this.SEQ[0]);
+			ctx.interval(() => {
+				i = (i + 1) % this.SEQ.length;
+				const from = this.cur.slice();
+				const to = this.SEQ[i];
+				ctx.animate(600, (p) => {
+					const e = ease(p);
+					this.set(slide, from.map((f, k) => f + (to[k] - f) * e));
+				});
+			}, 1800);
 		},
 	};
 
