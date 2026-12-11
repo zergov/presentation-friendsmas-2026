@@ -775,11 +775,15 @@
 		document.getElementById("credit").textContent = slide.dataset.credit || "";
 		scene?.enter?.(slide, ctx);
 		scene?.step?.(slide, visibleSteps(slide), ctx, true);
+		// Scenes build their content on enter, which changes the slide's height:
+		// re-measure so reveal.js centres it vertically again.
+		Reveal.layout();
 	}
 
 	function onFragment() {
 		if (!current) return;
 		current.scene?.step?.(current.slide, visibleSteps(current.slide), current.ctx, false);
+		Reveal.layout();
 	}
 
 	// YouTube refuses to play embeds on a page opened as a local file (no referrer): skip the video there.
@@ -788,6 +792,8 @@
 	}
 
 	Reveal.on("ready", (e) => activate(e.currentSlide));
+	// Web fonts load after the first layout and change text heights.
+	document.fonts?.ready.then(() => Reveal.layout());
 	Reveal.on("slidechanged", (e) => activate(e.currentSlide));
 	Reveal.on("fragmentshown", onFragment);
 	Reveal.on("fragmenthidden", onFragment);
