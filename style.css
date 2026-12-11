@@ -321,48 +321,154 @@
 	border-radius: 24px;
 }
 
-/* ---------------------------------------------------------- what bytes can be */
+/* ---------------------------------------------------------- a number */
 
-.uses {
-	display: inline-flex;
-	flex-direction: column;
-	gap: 24px;
-	text-align: left;
-}
-
-.use {
-	display: grid;
-	grid-template-columns: 250px 500px 80px 180px;
-	align-items: center;
-	height: 100px;
-}
-
-.reveal .use-label {
-	font-size: 40px;
+.reveal .places .pv {
+	font-size: 30px;
 	color: var(--dim);
 }
 
-.reveal .use-bytes {
+.reveal .places .cell.on .pv {
+	color: var(--amber);
+}
+
+/* ---------------------------------------------------------- a letter (ASCII table) */
+
+.ascii {
+	display: grid;
+	grid-template-columns: repeat(16, 64px);
+	gap: 6px;
+	justify-content: center;
+}
+
+.ac {
+	height: 64px;
+	background: #111320;
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 0.5s, transform 0.5s, background 0.5s, color 0.5s;
+}
+
+.reveal .ac .an {
+	font-size: 14px;
+	color: var(--dim);
+}
+
+.reveal .ac .ach {
 	font-size: 30px;
+	line-height: 1.1;
 }
 
-.reveal .use-arrow {
-	font-size: 48px;
-	text-align: center;
+.lit .ac { opacity: 0.3; }
+
+.lit .ac.hl {
+	opacity: 1;
+	background: var(--cyan);
+	color: var(--bg);
+	transform: scale(1.5);
+	box-shadow: 0 0 40px var(--cyan);
+	position: relative;
+	z-index: 1;
 }
 
-.reveal .use-out {
-	font-size: 72px;
+.reveal .lit .ac.hl .an { color: var(--bg); }
+
+.reveal section[data-scene="ascii"] .caption { margin-top: 0.6em; }
+
+/* ---------------------------------------------------------- a sentence */
+
+.word {
+	display: flex;
+	justify-content: center;
+	gap: 90px;
+}
+
+.word > div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.reveal .word .wl {
+	font-size: 200px;
 	font-weight: 700;
 	line-height: 1;
 }
 
-.reveal .use-swatch {
-	display: inline-block;
-	width: 90px;
-	height: 90px;
-	border-radius: 18px;
+.reveal .word .wn {
+	font-size: 56px;
+	color: var(--cyan);
 }
+
+.reveal .word .wb {
+	font-size: 30px;
+	color: var(--dim);
+}
+
+/* ---------------------------------------------------------- a colour (mixing light) */
+
+.mix {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 50px;
+}
+
+.channels {
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+	text-align: left;
+}
+
+.ch {
+	display: grid;
+	grid-template-columns: 140px 190px 80px 160px;
+	align-items: center;
+}
+
+.reveal .ch-name { font-size: 40px; font-weight: 700; }
+.reveal .ch.r .ch-name { color: var(--red); }
+.reveal .ch.g .ch-name { color: var(--green); }
+.reveal .ch.b .ch-name { color: #5b8cff; }
+
+.reveal .ch-bin { font-size: 30px; color: var(--dim); }
+.reveal .ch-val { font-size: 40px; text-align: right; padding-right: 20px; }
+
+.ch-bar {
+	height: 22px;
+	border-radius: 11px;
+	background: #1a1c2b;
+	overflow: hidden;
+}
+
+.ch-fill { height: 100%; width: 0; }
+.ch.r .ch-fill { background: #f00; }
+.ch.g .ch-fill { background: #0f0; }
+.ch.b .ch-fill { background: #2a5cff; }
+
+.mix-stage {
+	position: relative;
+	width: 400px;
+	height: 370px;
+	isolation: isolate;
+}
+
+.mlight {
+	position: absolute;
+	width: 230px;
+	height: 230px;
+	border-radius: 50%;
+	mix-blend-mode: screen;
+	background: #000;
+}
+
+.mlight.r { left: 25px; top: 0; }
+.mlight.g { left: 145px; top: 0; }
+.mlight.b { left: 85px; top: 110px; }
 
 /* ---------------------------------------------------------- RGB lights */
 

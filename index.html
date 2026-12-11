@@ -111,40 +111,75 @@
 					</aside>
 				</section>
 
-				<section data-scene="uses">
-					<h2>On fait quoi avec ça&nbsp;?</h2>
-					<div class="uses">
-						<div class="fragment use">
-							<span class="use-label">Un nombre</span>
-							<span class="mono use-bytes">01001100</span>
-							<span class="use-arrow accent">→</span>
-							<span class="mono use-out">76</span>
-						</div>
-						<div class="fragment use">
-							<span class="use-label">Une lettre</span>
-							<span class="mono use-bytes">01001100</span>
-							<span class="use-arrow accent">→</span>
-							<span class="use-out">L</span>
-						</div>
-						<div class="fragment use">
-							<span class="use-label">Une phrase</span>
-							<span class="mono use-bytes">01001100 01001111 01001100</span>
-							<span class="use-arrow accent">→</span>
-							<span class="use-out">LOL</span>
-						</div>
-						<div class="fragment use">
-							<span class="use-label">Une couleur</span>
-							<span class="mono use-bytes">01001100 01001111 01001100</span>
-							<span class="use-arrow accent">→</span>
-							<div class="use-swatch" style="background-color: rgb(76, 79, 76)"></div>
-						</div>
+				<section data-scene="number">
+					<h2>Un nombre</h2>
+					<div class="byte-row places">
+						<div class="cell"><div class="bulb"></div><div class="d">0</div><div class="pv mono">128</div></div>
+						<div class="cell on"><div class="bulb on"></div><div class="d">1</div><div class="pv mono">64</div></div>
+						<div class="cell"><div class="bulb"></div><div class="d">0</div><div class="pv mono">32</div></div>
+						<div class="cell"><div class="bulb"></div><div class="d">0</div><div class="pv mono">16</div></div>
+						<div class="cell on"><div class="bulb on"></div><div class="d">1</div><div class="pv mono">8</div></div>
+						<div class="cell on"><div class="bulb on"></div><div class="d">1</div><div class="pv mono">4</div></div>
+						<div class="cell"><div class="bulb"></div><div class="d">0</div><div class="pv mono">2</div></div>
+						<div class="cell"><div class="bulb"></div><div class="d">0</div><div class="pv mono">1</div></div>
 					</div>
+					<p class="fragment big-caption mono">64 + 8 + 4 = <span class="accent">76</span></p>
 					<aside class="notes">
-						Same bytes, different meaning. The bytes don't know what they are: we AGREE on what they mean.
-						Number: 01001100 is just 76.
-						Letter: there's a big agreed table (a decoder ring) where 76 = "L".
-						Sentence: letters in a row, 1 byte each. 76, 79, 76 = "LOL".
-						Colour: the same 3 bytes read as red 76, green 79, blue 76 = dark grey. 256 × 256 × 256 ≈ 16.7 million colours.
+						Each switch is worth double the one to its right: 128, 64, 32... down to 1.
+						Add up the ones that are on: 64 + 8 + 4 = 76. That's how a byte stores a number.
+					</aside>
+				</section>
+
+				<section data-scene="ascii">
+					<h2>Une lettre</h2>
+					<div class="ascii mono">
+						<div class="ac"><span class="an">32</span><span class="ach">␣</span></div><div class="ac"><span class="an">33</span><span class="ach">!</span></div><div class="ac"><span class="an">34</span><span class="ach">&quot;</span></div><div class="ac"><span class="an">35</span><span class="ach">#</span></div><div class="ac"><span class="an">36</span><span class="ach">$</span></div><div class="ac"><span class="an">37</span><span class="ach">%</span></div><div class="ac"><span class="an">38</span><span class="ach">&amp;</span></div><div class="ac"><span class="an">39</span><span class="ach">&#x27;</span></div><div class="ac"><span class="an">40</span><span class="ach">(</span></div><div class="ac"><span class="an">41</span><span class="ach">)</span></div><div class="ac"><span class="an">42</span><span class="ach">*</span></div><div class="ac"><span class="an">43</span><span class="ach">+</span></div><div class="ac"><span class="an">44</span><span class="ach">,</span></div><div class="ac"><span class="an">45</span><span class="ach">-</span></div><div class="ac"><span class="an">46</span><span class="ach">.</span></div><div class="ac"><span class="an">47</span><span class="ach">/</span></div>
+						<div class="ac"><span class="an">48</span><span class="ach">0</span></div><div class="ac"><span class="an">49</span><span class="ach">1</span></div><div class="ac"><span class="an">50</span><span class="ach">2</span></div><div class="ac"><span class="an">51</span><span class="ach">3</span></div><div class="ac"><span class="an">52</span><span class="ach">4</span></div><div class="ac"><span class="an">53</span><span class="ach">5</span></div><div class="ac"><span class="an">54</span><span class="ach">6</span></div><div class="ac"><span class="an">55</span><span class="ach">7</span></div><div class="ac"><span class="an">56</span><span class="ach">8</span></div><div class="ac"><span class="an">57</span><span class="ach">9</span></div><div class="ac"><span class="an">58</span><span class="ach">:</span></div><div class="ac"><span class="an">59</span><span class="ach">;</span></div><div class="ac"><span class="an">60</span><span class="ach">&lt;</span></div><div class="ac"><span class="an">61</span><span class="ach">=</span></div><div class="ac"><span class="an">62</span><span class="ach">&gt;</span></div><div class="ac"><span class="an">63</span><span class="ach">?</span></div>
+						<div class="ac"><span class="an">64</span><span class="ach">@</span></div><div class="ac"><span class="an">65</span><span class="ach">A</span></div><div class="ac"><span class="an">66</span><span class="ach">B</span></div><div class="ac"><span class="an">67</span><span class="ach">C</span></div><div class="ac"><span class="an">68</span><span class="ach">D</span></div><div class="ac"><span class="an">69</span><span class="ach">E</span></div><div class="ac"><span class="an">70</span><span class="ach">F</span></div><div class="ac"><span class="an">71</span><span class="ach">G</span></div><div class="ac"><span class="an">72</span><span class="ach">H</span></div><div class="ac"><span class="an">73</span><span class="ach">I</span></div><div class="ac"><span class="an">74</span><span class="ach">J</span></div><div class="ac"><span class="an">75</span><span class="ach">K</span></div><div class="ac hl"><span class="an">76</span><span class="ach">L</span></div><div class="ac"><span class="an">77</span><span class="ach">M</span></div><div class="ac"><span class="an">78</span><span class="ach">N</span></div><div class="ac"><span class="an">79</span><span class="ach">O</span></div>
+						<div class="ac"><span class="an">80</span><span class="ach">P</span></div><div class="ac"><span class="an">81</span><span class="ach">Q</span></div><div class="ac"><span class="an">82</span><span class="ach">R</span></div><div class="ac"><span class="an">83</span><span class="ach">S</span></div><div class="ac"><span class="an">84</span><span class="ach">T</span></div><div class="ac"><span class="an">85</span><span class="ach">U</span></div><div class="ac"><span class="an">86</span><span class="ach">V</span></div><div class="ac"><span class="an">87</span><span class="ach">W</span></div><div class="ac"><span class="an">88</span><span class="ach">X</span></div><div class="ac"><span class="an">89</span><span class="ach">Y</span></div><div class="ac"><span class="an">90</span><span class="ach">Z</span></div><div class="ac"><span class="an">91</span><span class="ach">[</span></div><div class="ac"><span class="an">92</span><span class="ach">\</span></div><div class="ac"><span class="an">93</span><span class="ach">]</span></div><div class="ac"><span class="an">94</span><span class="ach">^</span></div><div class="ac"><span class="an">95</span><span class="ach">_</span></div>
+						<div class="ac"><span class="an">96</span><span class="ach">`</span></div><div class="ac"><span class="an">97</span><span class="ach">a</span></div><div class="ac"><span class="an">98</span><span class="ach">b</span></div><div class="ac"><span class="an">99</span><span class="ach">c</span></div><div class="ac"><span class="an">100</span><span class="ach">d</span></div><div class="ac"><span class="an">101</span><span class="ach">e</span></div><div class="ac"><span class="an">102</span><span class="ach">f</span></div><div class="ac"><span class="an">103</span><span class="ach">g</span></div><div class="ac"><span class="an">104</span><span class="ach">h</span></div><div class="ac"><span class="an">105</span><span class="ach">i</span></div><div class="ac"><span class="an">106</span><span class="ach">j</span></div><div class="ac"><span class="an">107</span><span class="ach">k</span></div><div class="ac"><span class="an">108</span><span class="ach">l</span></div><div class="ac"><span class="an">109</span><span class="ach">m</span></div><div class="ac"><span class="an">110</span><span class="ach">n</span></div><div class="ac"><span class="an">111</span><span class="ach">o</span></div>
+						<div class="ac"><span class="an">112</span><span class="ach">p</span></div><div class="ac"><span class="an">113</span><span class="ach">q</span></div><div class="ac"><span class="an">114</span><span class="ach">r</span></div><div class="ac"><span class="an">115</span><span class="ach">s</span></div><div class="ac"><span class="an">116</span><span class="ach">t</span></div><div class="ac"><span class="an">117</span><span class="ach">u</span></div><div class="ac"><span class="an">118</span><span class="ach">v</span></div><div class="ac"><span class="an">119</span><span class="ach">w</span></div><div class="ac"><span class="an">120</span><span class="ach">x</span></div><div class="ac"><span class="an">121</span><span class="ach">y</span></div><div class="ac"><span class="an">122</span><span class="ach">z</span></div><div class="ac"><span class="an">123</span><span class="ach">{</span></div><div class="ac"><span class="an">124</span><span class="ach">|</span></div><div class="ac"><span class="an">125</span><span class="ach">}</span></div><div class="ac"><span class="an">126</span><span class="ach">~</span></div><div class="ac"><span class="an">127</span><span class="ach"></span></div>
+					</div>
+					<p class="fragment caption">La table ASCII (1963) : <span class="accent">76 = L</span></p>
+					<aside class="notes">
+						For letters, everybody agreed on one big table in 1963: ASCII. Every letter, digit and symbol gets a number.
+						Click: 76 = L. Uppercase and lowercase are different numbers (L = 76, l = 108).
+						The numbers 0 to 31 are invisible commands (like "new line"), so they're not shown.
+					</aside>
+				</section>
+
+				<section data-scene="sentence">
+					<h2>Une phrase</h2>
+					<div class="word">
+						<div><span class="wl">L</span><span class="mono wn">76</span><span class="mono wb">01001100</span></div>
+						<div><span class="wl">O</span><span class="mono wn">79</span><span class="mono wb">01001111</span></div>
+						<div><span class="wl">L</span><span class="mono wn">76</span><span class="mono wb">01001100</span></div>
+					</div>
+					<p class="fragment caption">Une lettre après l'autre : 3 lettres = <span class="accent">3 octets</span></p>
+					<aside class="notes">
+						A sentence is just letters in a row, 1 byte each. "LOL" = 3 bytes.
+					</aside>
+				</section>
+
+				<section data-scene="colour">
+					<h2>Une couleur</h2>
+					<div class="mix">
+						<div class="channels">
+							<div class="ch r"><span class="ch-name">Rouge</span><span class="mono ch-bin">01001100</span><span class="mono ch-val">76</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
+							<div class="ch g"><span class="ch-name">Vert</span><span class="mono ch-bin">01001111</span><span class="mono ch-val">79</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
+							<div class="ch b"><span class="ch-name">Bleu</span><span class="mono ch-bin">01001100</span><span class="mono ch-val">76</span><div class="ch-bar"><div class="ch-fill"></div></div></div>
+						</div>
+						<div class="mix-stage"><div class="mlight r"></div><div class="mlight g"></div><div class="mlight b"></div></div>
+					</div>
+					<span class="fragment" data-step></span>
+					<span class="fragment" data-step></span>
+					<p class="fragment big-caption">256 × 256 × 256 = <span class="accent">16 777 216</span> couleurs</p>
+					<aside class="notes">
+						Same 3 bytes as "LOL", but now each byte is the brightness of one light: red, green, blue. 0 = off, 255 = full.
+						Where the lights overlap, they mix. "LOL" as a colour is a dark grey.
+						Click: all three at full. Red + green = yellow, green + blue = cyan, red + blue = magenta, all three = white. Light mixes differently than paint.
+						Click: random colours. Every combination of the 3 bytes is a different colour.
+						Click: 256 × 256 × 256 = 16.7 million colours.
 						A photo is just millions of these colours: a 12-megapixel phone photo ≈ 36 MB. Keep that number in mind.
 					</aside>
 				</section>
