@@ -357,8 +357,8 @@
 	line-height: 1;
 }
 
-.use-swatch {
-	display: block;
+.reveal .use-swatch {
+	display: inline-block;
 	width: 90px;
 	height: 90px;
 	border-radius: 18px;
