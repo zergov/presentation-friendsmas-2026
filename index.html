@@ -305,6 +305,44 @@
 					</aside>
 				</section>
 
+				<section data-scene="sky">
+					<div class="sky-frame"><div class="sky-grid"></div></div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						A winter sky. Notice how much of it is the exact same blue.
+						Click: zoom in. Every single pixel is the same 3 bytes: 135 206 235. Over and over and over. That's a lot of space to say the same thing.
+					</aside>
+				</section>
+
+				<section data-scene="runs">
+					<div class="run-wrap">
+						<div class="run-strip"></div>
+						<div class="run-box mono"><span class="run-count">1 ×</span><span class="run-bytes"></span></div>
+						<div class="run-size mono"><span class="rs-before">96 bytes</span><span class="rs-after"> → <span class="accent">4 bytes</span></span></div>
+					</div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						One row of the sky: 32 pixels × 3 bytes = 96 bytes, all saying the same thing.
+						Click: instead, write the colour once and say how many times: "32 ×" then 135 206 235. 4 bytes instead of 96.
+						That's compression: same information, less space. And nothing is lost: from "32 × blue" you can rebuild the exact row.
+					</aside>
+				</section>
+
+				<section data-scene="runsall">
+					<div class="ra-layout">
+						<div class="ra-img"></div>
+						<div class="ra-runs mono"></div>
+					</div>
+					<div class="run-size mono"><span class="rs-before"></span><span class="rs-after"></span></div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Same trick for the whole picture: go through the pixels in order and count how many times each colour repeats.
+						Click: the whole image becomes a short list of "how many × which colour". Over 10 times smaller, and still exactly the same picture.
+						ZIP, PNG and WinRAR use much smarter versions of this idea: find what repeats, write it once.
+						Bonus: a photo of a crowd has almost no repetition, so this trick barely helps there.
+					</aside>
+				</section>
+
 				<section data-visibility="hidden" data-scene="rle">
 					<h2>Sans perte</h2>
 					<div class="rle mono">
@@ -317,7 +355,7 @@
 					</aside>
 				</section>
 
-				<section data-scene="deepfry" data-credit="Earthrise, Apollo 8 : NASA / Bill Anders, domaine public">
+				<section data-visibility="hidden" data-scene="deepfry" data-credit="Earthrise, Apollo 8 : NASA / Bill Anders, domaine public">
 					<h2>Avec perte</h2>
 					<div class="fry-layout">
 						<canvas class="fry" width="720" height="720"></canvas>
@@ -538,7 +576,6 @@
 				<section data-scene="credits">
 					<h3>Crédits images</h3>
 					<ul class="credits">
-						<li>Earthrise, Apollo 8 : NASA / Bill Anders, domaine public</li>
 						<li>Pigeon : Hotcatssan, CC BY 4.0 (Wikimedia Commons)</li>
 						<li>Icône WinRAR : win.rar GmbH (marque de commerce)</li>
 					</ul>

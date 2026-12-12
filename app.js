@@ -339,6 +339,128 @@
 		},
 	};
 
+	/* ---------- compression: a winter sky, shared by the sky / runs / runsall slides */
+	const SKY = (() => {
+		const P = {
+			S: [135, 206, 235], Y: [255, 214, 64], W: [255, 255, 255],
+			G: [34, 139, 34], T: [110, 70, 40], N: [236, 242, 248],
+		};
+		const rows = [
+			"SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+			"SSSSSSSSSSSSSSSSSSSSSSSSSYYSSSSS",
+			"SSSSSSSSSSSSSSSSSSSSSSSSYYYYSSSS",
+			"SSSSSWWWSSSSSSSSSSSSSSSSYYYYSSSS",
+			"SSSWWWWWWWSSSSSSSSSSSSSSSYYSSSSS",
+			"SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+			"SSSSSSSSSSSSSSSGSSSSSSSSSSSSSSSS",
+			"SSSSSSSSSSSSSSGGGSSSSSSSSSSSSSSS",
+			"SSSSSSSSSSSSSGGGGGSSSSSWWWWSSSSS",
+			"SSSSSSSSSSSSSSGGGSSSSSWWWWWWSSSS",
+			"SSSSSSSSSSSSSGGGGGSSSSSSSSSSSSSS",
+			"SSSSSSSSSSSSGGGGGGGSSSSSSSSSSSSS",
+			"NNNNNNNNNNNNNNNTNNNNNNNNNNNNNNNN",
+			"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+			"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+			"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+			"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+			"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+		];
+		const keys = rows.join("").split("");
+		// run-length: [count, colour key]; a count is 1 byte, so at most 255
+		const runs = [];
+		keys.forEach((k, i) => {
+			const last = runs[runs.length - 1];
+			if (last && last.k === k && last.n < 255) last.n++;
+			else runs.push({ k, n: 1, start: i });
+		});
+		return { w: 32, h: 18, P, keys, px: keys.map((k) => P[k]), runs };
+	})();
+
+	/* ---------- compression: zoom into the sky */
+	scenes.sky = {
+		ZOOM: 6,
+		AT: [375, 45], // px in the grid to zoom on: rows 0-2, cols 10-15, all sky
+		enter(slide) {
+			const grid = $(".sky-grid", slide);
+			if (!grid.children.length) {
+				grid.innerHTML = SKY.px.map((p) =>
+					`<div class="sp ${isLight(p) ? "ink-dark" : "ink-light"}" style="--c: ${rgbCss(p)}">${p.map((v) => `<span>${v}</span>`).join("")}</div>`).join("");
+			}
+		},
+		step(slide, n) {
+			const zoom = n >= 1;
+			slide.classList.toggle("zoomed", zoom);
+			const [x, y] = this.AT;
+			$(".sky-grid", slide).style.transform = zoom ? `scale(${this.ZOOM}) translate(${480 - x}px, ${270 - y}px)` : "";
+		},
+	};
+
+	/* ---------- compression: one row of sky, 32 x the same colour */
+	scenes.runs = {
+		enter(slide) {
+			const strip = $(".run-strip", slide);
+			if (!strip.children.length) {
+				const row = SKY.px.slice(0, SKY.w);
+				strip.innerHTML = row.map((p) => `<div class="rs" style="--c: ${rgbCss(p)}"></div>`).join("");
+				$(".run-bytes", slide).innerHTML = row.map((p, i) => `<span class="rt" style="--i: ${i}">${p.join(" ")}&nbsp;</span>`).join("");
+			}
+		},
+		step(slide, n, ctx, initial) {
+			const count = $(".run-count", slide);
+			ctx.cancelAnimation();
+			slide.classList.toggle("packed", n >= 1);
+			if (n < 1) return void (count.textContent = "1 ×");
+			if (initial) return void (count.textContent = `${SKY.w} ×`);
+			ctx.animate(1500, (p) => (count.textContent = `${1 + Math.round((SKY.w - 1) * p)} ×`));
+		},
+	};
+
+	/* ---------- compression: the whole picture as runs */
+	scenes.runsall = {
+		enter(slide) {
+			const img = $(".ra-img", slide);
+			if (!img.children.length) {
+				img.innerHTML = SKY.px.map((p) => `<div style="--c: ${rgbCss(p)}"></div>`).join("");
+				$(".ra-runs", slide).innerHTML = SKY.runs
+					.map((r) => `<span class="rc" style="--c: ${rgbCss(SKY.P[r.k])}"><b>${r.n}</b><i></i></span>`).join("");
+				$(".rs-before", slide).textContent = `${fmt(SKY.keys.length * 3)} bytes`;
+				$(".rs-after", slide).innerHTML = ` → <span class="accent">${fmt(SKY.runs.length * 4)} bytes</span>`;
+			}
+		},
+		step(slide, n, ctx, initial) {
+			const chips = $$(".rc", slide);
+			const pixels = $$(".ra-img div", slide);
+			(this.timers || []).forEach((t) => ctx.clear(t));
+			this.timers = [];
+			pixels.forEach((p) => p.classList.remove("hot"));
+			if (n < 1) {
+				slide.classList.remove("packed");
+				return chips.forEach((c) => c.classList.remove("on"));
+			}
+			if (initial) {
+				slide.classList.add("packed");
+				return chips.forEach((c) => c.classList.add("on"));
+			}
+			// click: build the runs one by one, lighting up their pixels
+			const light = (r, on) => {
+				for (let i = r.start; i < r.start + r.n; i++) pixels[i].classList.toggle("hot", on);
+			};
+			SKY.runs.forEach((r, i) => {
+				this.timers.push(ctx.timeout(() => {
+					if (i > 0) light(SKY.runs[i - 1], false);
+					light(r, true);
+					chips[i].classList.add("on");
+					if (i === SKY.runs.length - 1) {
+						this.timers.push(ctx.timeout(() => {
+							light(r, false);
+							slide.classList.add("packed");
+						}, 400));
+					}
+				}, i * 220));
+			});
+		},
+	};
+
 	/* ---------- hard drive: magnets read (and written) by the head */
 	scenes.hdd = {
 		N: 12, // magnets in the strip
