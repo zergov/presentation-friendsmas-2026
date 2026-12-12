@@ -459,6 +459,15 @@ svg.save-icon {
 
 .save-body { fill: var(--cyan); }
 
+/* ---------------------------------------------------------- WinRAR icon (compression intro) */
+
+.reveal img.winrar {
+	width: 360px;
+	height: auto;
+	margin: 0;
+	filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+}
+
 /* ---------------------------------------------------------- hard drive */
 
 .hdd-layout {
