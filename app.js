@@ -425,6 +425,17 @@
 					.map((r) => `<span class="rc" style="--c: ${rgbCss(SKY.P[r.k])}"><b>${r.n}</b><i></i></span>`).join("");
 				$(".rs-before", slide).textContent = `${fmt(SKY.keys.length * 3)} bytes`;
 				$(".rs-after", slide).innerHTML = ` → <span class="accent">${fmt(SKY.runs.length * 4)} bytes</span>`;
+				// hover a run: light up its pixels in the image
+				const runs = $(".ra-runs", slide);
+				const pixels = $$(".ra-img div", slide);
+				const hover = (e, on) => {
+					const chip = e.target.closest(".rc.on");
+					if (!chip) return;
+					const r = SKY.runs[[...runs.children].indexOf(chip)];
+					for (let i = r.start; i < r.start + r.n; i++) pixels[i].classList.toggle("hot", on);
+				};
+				runs.addEventListener("mouseover", (e) => hover(e, true));
+				runs.addEventListener("mouseout", (e) => hover(e, false));
 			}
 		},
 		step(slide, n, ctx, initial) {
