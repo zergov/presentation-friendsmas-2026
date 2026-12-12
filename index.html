@@ -20,7 +20,6 @@
 
 		<div class="reveal">
 			<div class="slides">
-
 				<!-- ================================================= INTRO -->
 
 				<section data-scene="title" data-stars="drift">
@@ -45,7 +44,7 @@
 					</aside>
 				</section>
 
-				<!-- ================================================= THE BASICS -->
+				<!-- ================================================= BITS AND BYTES -->
 
 				<section data-scene="bit">
 					<h2>Un bit</h2>
@@ -59,7 +58,6 @@
 						A bit = a light switch. Press once to turn it on. That's ALL a computer knows: on/off, 1/0.
 					</aside>
 				</section>
-
 
 				<section data-scene="byte">
 					<h2>8 bits = 1 byte</h2>
@@ -201,6 +199,38 @@
 					</aside>
 				</section>
 
+				<section data-visibility="hidden" data-scene="pixels">
+					<h2>Une image = une grille de couleurs</h2>
+					<div class="pixel-layout">
+						<div class="tree-wrap">
+							<canvas class="tree" width="16" height="16"></canvas>
+							<div class="pixel-highlight fragment"></div>
+						</div>
+						<div class="zoom fragment">
+							<div class="zoom-swatch"></div>
+							<div class="mono zoom-values">220 40 50</div>
+						</div>
+					</div>
+					<aside class="notes">
+						Zoom into any picture: it's just little squares, 3 bytes each.
+						(RGB slide is hidden: say it here. Each square = red, green, blue light, 1 byte each, 256 × 256 × 256 ≈ 16.7 million colors.)
+						A 12-megapixel phone photo = 12 million pixels × 3 bytes ≈ 36 MB. Keep that number in mind.
+					</aside>
+				</section>
+
+				<section data-visibility="hidden" data-scene="units">
+					<h2>Les unités</h2>
+					<div class="units">
+						<div class="fragment"><span class="u">Ko</span><span>un paragraphe</span></div>
+						<div class="fragment"><span class="u">Mo</span><span>une photo</span></div>
+						<div class="fragment"><span class="u">Go</span><span>un film</span></div>
+						<div class="fragment"><span class="u">To</span><span>toutes tes photos, pour la vie</span></div>
+					</div>
+					<aside class="notes">Each one is about 1000 times the previous one.</aside>
+				</section>
+
+				<!-- ================================================= STORAGE -->
+
 				<section data-scene="question">
 					<svg class="save-icon" viewBox="0 0 200 200" aria-label="Icône de sauvegarde (disquette)">
 						<path class="save-body" d="M30 16 H156 L184 44 V170 Q184 184 170 184 H30 Q16 184 16 170 V30 Q16 16 30 16 Z"/>
@@ -246,129 +276,21 @@
 					</aside>
 				</section>
 
-				<section data-scene="time">
-					<h2>Le temps</h2>
-					<div class="clock"></div>
-					<div class="fragment unix">
-						<div class="unix-num mono"><span class="unix-val"></span><span class="plus1">+1</span></div>
-						<p class="caption">secondes depuis le 1<sup>er</sup> janvier 1970</p>
-					</div>
-					<div class="fragment bits32 mono"></div>
+				<section data-visibility="hidden" data-scene="ramac" data-background-image="assets/ramac.jpg" data-background-size="cover" data-background-opacity="0.4" data-credit="Photo : U.S. Army, domaine public">
+					<p class="label-top">IBM 350 · 1956</p>
+					<div class="huge">5 Mo</div>
+					<p class="fragment big-caption">≈ <span class="accent">1 tonne</span></p>
 					<aside class="notes">
-						How do you store time with bytes? You don't store "December 12". This is the real time right now.
-						Click: for a computer, time is just a number. The number of seconds since January 1st 1970, midnight (an arbitrary date programmers picked). This is the real number, live.
-						Click: and that number, in bits. It's a counter: every second, +1. Watch the bits on the right flip.
-						Counters are everywhere: YouTube views, likes, your car's odometer... But a counter lives in a fixed number of bytes. So what happens when it's full?
+						IBM's first hard drive (the cabinet in the middle). 5 MB = about one phone photo. Weighed about a ton, size of two fridges.
 					</aside>
 				</section>
 
-				<section data-visibility="hidden" data-scene="pixels">
-					<h2>Une image = une grille de couleurs</h2>
-					<div class="pixel-layout">
-						<div class="tree-wrap">
-							<canvas class="tree" width="16" height="16"></canvas>
-							<div class="pixel-highlight fragment"></div>
-						</div>
-						<div class="zoom fragment">
-							<div class="zoom-swatch"></div>
-							<div class="mono zoom-values">220 40 50</div>
-						</div>
-					</div>
+				<section data-visibility="hidden" data-scene="floppy">
+					<h2>Ton cell en disquettes</h2>
+					<svg class="floppy-svg" viewBox="0 0 1200 520"></svg>
 					<aside class="notes">
-						Zoom into any picture: it's just little squares, 3 bytes each.
-						(RGB slide is hidden: say it here. Each square = red, green, blue light, 1 byte each, 256 × 256 × 256 ≈ 16.7 million colors.)
-						A 12-megapixel phone photo = 12 million pixels × 3 bytes ≈ 36 MB. Keep that number in mind.
-					</aside>
-				</section>
-
-				<section data-visibility="hidden" data-scene="units">
-					<h2>Les unités</h2>
-					<div class="units">
-						<div class="fragment"><span class="u">Ko</span><span>un paragraphe</span></div>
-						<div class="fragment"><span class="u">Mo</span><span>une photo</span></div>
-						<div class="fragment"><span class="u">Go</span><span>un film</span></div>
-						<div class="fragment"><span class="u">To</span><span>toutes tes photos, pour la vie</span></div>
-					</div>
-					<aside class="notes">Each one is about 1000 times the previous one.</aside>
-				</section>
-
-				<!-- ================================================= COUNTER OVERFLOW -->
-
-				<section data-scene="odometer">
-					<div class="odometer mono"></div>
-					<span class="fragment" data-step></span>
-					<aside class="notes">
-						Car odometer. Press to roll over. The car didn't get younger, there was just no room for the next digit.
-						Computers reserve a fixed space for numbers. Same thing happens: overflow.
-					</aside>
-				</section>
-
-				<section data-scene="gangnam"
-					data-background-iframe="https://www.youtube-nocookie.com/embed/9bZkp7q19f0?autoplay=1&mute=1&controls=0&loop=1&playlist=9bZkp7q19f0&start=60&rel=0"
-					data-background-opacity="0.35">
-					<h2>Gangnam Style</h2>
-					<div class="views">2 147 483 600</div>
-					<p class="caption">vues</p>
-					<p class="caption overflow-note">Le compteur de YouTube : 4 bytes</p>
-					<span class="fragment" data-step></span>
-					<aside class="notes">
-						YouTube's view counter was 4 bytes: max 2,147,483,647. In 2014 Gangnam Style got close.
-						Press once: +1 view = overflow (that's what a real 4-byte signed counter does).
-						Be honest: YouTube upgraded to 8 bytes BEFORE it actually broke. It was half a joke.
-						Video background only works when served over http (GitHub Pages is fine).
-					</aside>
-				</section>
-
-				<section data-visibility="hidden" data-scene="y2k">
-					<h2>Le bogue de l'an 2000</h2>
-					<div class="y2k mono"><span class="century">19</span><span class="yy">99</span></div>
-					<p class="caption y2k-note">Pour sauver de l'espace</p>
-					<span class="fragment" data-step></span>
-					<p class="fragment big-caption">Et après&nbsp;? <span class="mono accent-red">00</span> = 1900&nbsp;?</p>
-					<aside class="notes">
-						In the 60s-70s memory was so expensive that years were stored with 2 digits to SAVE SPACE.
-						Y2K was literally a storage space problem. Billions spent fixing it.
-					</aside>
-				</section>
-
-				<section data-scene="y2038">
-					<h2>Le bogue de 2038</h2>
-					<div class="bits32 mono"></div>
-					<div class="date-now"></div>
-					<p class="caption countdown"></p>
-					<span class="fragment" data-step></span>
-					<aside class="notes">
-						Same time counter and same bits as the time slide (seconds since Jan 1 1970, in 4 bytes).
-						Press to fast-forward to January 19, 2038 03:14:07 UTC... and it wraps to December 1901.
-						We'll all still be here. Most systems are being fixed (8 bytes), not all.
-					</aside>
-				</section>
-
-				<section data-visibility="hidden" data-scene="glitch" data-background-color="#000">
-					<canvas class="glitch-canvas" width="1280" height="720"></canvas>
-					<div class="glitch-label">
-						<div class="mono">NIVEAU 256</div>
-						<p class="caption">Pac-Man · le niveau est rangé dans 1 byte</p>
-					</div>
-					<aside class="notes">
-						Pac-Man stores the level number in 1 byte (max 255). Reach level 256: the game draws garbage over half the screen.
-						The level can't be finished. It's called the "kill screen".
-					</aside>
-				</section>
-
-				<section data-visibility="hidden" data-scene="ariane">
-					<h2>Ariane 5 · 4 juin 1996</h2>
-					<div class="ariane-stage">
-						<div class="tplus mono">T+ 00:00</div>
-						<div class="boom"></div>
-					</div>
-					<span class="fragment" data-step></span>
-					<p class="fragment big-caption">Un nombre trop gros pour sa case</p>
-					<p class="fragment caption">≈ <span class="accent">370 M$ US</span></p>
-					<aside class="notes">
-						Press: launch. A speed value stored on 8 bytes was squeezed into 2 bytes (code reused from Ariane 4, a slower rocket).
-						Overflow, the guidance computer went crazy, rocket self-destructed 37 seconds after liftoff.
-						Cost ~370 M$ US (sources vary, verify).
+						128 GB / 1.44 MB ≈ 87,000 floppies. 3.3 mm each ≈ 290 m stack.
+						Mount Royal: 233 m. Even with the cross on top, the stack wins. (Verify floppy thickness.)
 					</aside>
 				</section>
 
@@ -415,7 +337,137 @@
 					</aside>
 				</section>
 
-				<!-- ================================================= APOLLO -->
+				<!-- ================================================= WEIRD BUGS WHEN BYTES OVERFLOW -->
+
+				<section data-scene="time">
+					<h2>Le temps</h2>
+					<div class="clock"></div>
+					<div class="fragment unix">
+						<div class="unix-num mono"><span class="unix-val"></span><span class="plus1">+1</span></div>
+						<p class="caption">secondes depuis le 1<sup>er</sup> janvier 1970</p>
+					</div>
+					<div class="fragment bits32 mono"></div>
+					<aside class="notes">
+						How do you store time with bytes? You don't store "December 12". This is the real time right now.
+						Click: for a computer, time is just a number. The number of seconds since January 1st 1970, midnight (an arbitrary date programmers picked). This is the real number, live.
+						Click: and that number, in bits. It's a counter: every second, +1. Watch the bits on the right flip.
+						Counters are everywhere: YouTube views, likes, your car's odometer... But a counter lives in a fixed number of bytes. So what happens when it's full?
+					</aside>
+				</section>
+
+				<section data-scene="odometer">
+					<div class="odometer mono"></div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Car odometer. Press to roll over. The car didn't get younger, there was just no room for the next digit.
+						Computers reserve a fixed space for numbers. Same thing happens: overflow.
+					</aside>
+				</section>
+
+				<section data-scene="y2038">
+					<h2>Le bogue de 2038</h2>
+					<div class="bits32 mono"></div>
+					<div class="date-now"></div>
+					<p class="caption countdown"></p>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Same time counter and same bits as the time slide (seconds since Jan 1 1970, in 4 bytes).
+						Press to fast-forward to January 19, 2038 03:14:07 UTC... and it wraps to December 1901.
+						We'll all still be here. Most systems are being fixed (8 bytes), not all.
+					</aside>
+				</section>
+
+				<section data-scene="gangnam"
+					data-background-iframe="https://www.youtube-nocookie.com/embed/9bZkp7q19f0?autoplay=1&mute=1&controls=0&loop=1&playlist=9bZkp7q19f0&start=60&rel=0"
+					data-background-opacity="0.35">
+					<h2>Gangnam Style</h2>
+					<div class="views">2 147 483 600</div>
+					<p class="caption">vues</p>
+					<p class="caption overflow-note">Le compteur de YouTube : 4 bytes</p>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						YouTube's view counter was 4 bytes: max 2,147,483,647. In 2014 Gangnam Style got close.
+						Press once: +1 view = overflow (that's what a real 4-byte signed counter does).
+						Be honest: YouTube upgraded to 8 bytes BEFORE it actually broke. It was half a joke.
+						Video background only works when served over http (GitHub Pages is fine).
+					</aside>
+				</section>
+
+				<section data-scene="glitch" data-background-color="#000">
+					<canvas class="glitch-canvas" width="1280" height="720"></canvas>
+					<div class="glitch-label">
+						<div class="mono">NIVEAU 256</div>
+						<p class="caption">Pac-Man · le niveau est rangé dans 1 byte</p>
+					</div>
+					<aside class="notes">
+						Pac-Man stores the level number in 1 byte (max 255). Reach level 256: the game draws garbage over half the screen.
+						The level can't be finished. It's called the "kill screen".
+					</aside>
+				</section>
+
+				<section data-visibility="hidden" data-scene="y2k">
+					<h2>Le bogue de l'an 2000</h2>
+					<div class="y2k mono"><span class="century">19</span><span class="yy">99</span></div>
+					<p class="caption y2k-note">Pour sauver de l'espace</p>
+					<span class="fragment" data-step></span>
+					<p class="fragment big-caption">Et après&nbsp;? <span class="mono accent-red">00</span> = 1900&nbsp;?</p>
+					<aside class="notes">
+						In the 60s-70s memory was so expensive that years were stored with 2 digits to SAVE SPACE.
+						Y2K was literally a storage space problem. Billions spent fixing it.
+					</aside>
+				</section>
+
+				<section data-visibility="hidden" data-scene="ariane">
+					<h2>Ariane 5 · 4 juin 1996</h2>
+					<div class="ariane-stage">
+						<div class="tplus mono">T+ 00:00</div>
+						<div class="boom"></div>
+					</div>
+					<span class="fragment" data-step></span>
+					<p class="fragment big-caption">Un nombre trop gros pour sa case</p>
+					<p class="fragment caption">≈ <span class="accent">370 M$ US</span></p>
+					<aside class="notes">
+						Press: launch. A speed value stored on 8 bytes was squeezed into 2 bytes (code reused from Ariane 4, a slower rocket).
+						Overflow, the guidance computer went crazy, rocket self-destructed 37 seconds after liftoff.
+						Cost ~370 M$ US (sources vary, verify).
+					</aside>
+				</section>
+
+				<!-- ================================================= AVIAN CARRIERS -->
+
+				<section data-scene="pigeon" data-credit="Photo : Hotcatssan, CC BY 4.0">
+					<h2>Afrique du Sud, 2009</h2>
+					<div class="race">
+						<img class="pigeon-img" src="assets/pigeon.jpg" alt="Pigeon en vol" />
+						<div class="race-bars">
+							<div class="race-row"><span class="race-name">Pigeon + carte 4 Go</span><div class="bar"><div class="fill pigeon-fill"></div></div><span class="pct p1">0 %</span></div>
+							<div class="race-row"><span class="race-name">Internet (ADSL)</span><div class="bar"><div class="fill adsl-fill"></div></div><span class="pct p2">0 %</span></div>
+						</div>
+					</div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						A company in South Africa was fed up with its slow internet. They raced a pigeon (Winston) carrying a 4 GB memory card ~80 km
+						against their ADSL line. Press to start the race. By the time the pigeon landed and the data was copied, the internet had sent about 4%. (Verify numbers.)
+						Nerd bonus: there's an official internet standard for this, RFC 1149 (April 1st 1990): "IP over Avian Carriers", sending internet data by pigeon.
+					</aside>
+				</section>
+
+				<section data-visibility="hidden" data-scene="blackhole" data-credit="Image : Event Horizon Telescope, CC BY 4.0">
+					<div class="bh-layout">
+						<img class="bh-img" src="assets/black-hole.jpg" alt="Le trou noir M87" />
+						<div>
+							<p class="label-top">Le trou noir, 2019</p>
+							<div class="huge accent">5 Po</div>
+							<p class="fragment big-caption nowrap">½ tonne de disques durs</p>
+							<p class="fragment big-caption nowrap">expédiés par colis</p>
+						</div>
+					</div>
+					<aside class="notes">
+						5 petabytes = 5 million GB. Too big for the internet, so they physically shipped the hard drives. Faster than any connection.
+					</aside>
+				</section>
+
+				<!-- ================================================= HIDDEN: APOLLO (not presented) -->
 
 				<section data-visibility="hidden" data-scene="recipe">
 					<h2>Un logiciel, c'est une recette</h2>
@@ -427,18 +479,6 @@
 					<aside class="notes">
 						Software = a list of instructions; the computer is the cook. The recipe has to be written somewhere, as bytes.
 						Whiteboard = RAM (wiped when power is off). Notebook = disk. Embroidered = can never be erased... or changed.
-					</aside>
-				</section>
-
-				<section data-scene="rope-photo" data-background-image="assets/rope-tester.jpg" data-background-size="cover" data-background-opacity="0.55" data-credit="Core rope tester, MIT Instrumentation Lab · Photo : Nova13, CC BY-SA 3.0">
-					<div class="hero-left">
-						<h2>Apollo, 1969</h2>
-						<p class="big-caption">Le logiciel était <span class="accent">tissé à la main</span></p>
-					</div>
-					<aside class="notes">
-						The Apollo Guidance Computer's program was stored in "core rope memory".
-						Woven by women recruited from the textile and watch industries (Raytheon). Engineers called it "LOL memory" (Little Old Ladies).
-						Weaving a program took months. No patches possible. The person in charge of each program was officially the "Rope Mother".
 					</aside>
 				</section>
 
@@ -472,65 +512,6 @@
 					</aside>
 				</section>
 
-				<section data-scene="apollo-size">
-					<p class="label-top">Tout le logiciel d'Apollo</p>
-					<div class="huge accent">72 Ko</div>
-					<p class="fragment big-caption">Ton cell : 128 Go</p>
-					<p class="fragment big-caption">= <span class="accent">1,8 million</span> d'Apollo</p>
-					<aside class="notes">Smaller than one photo on your phone.</aside>
-				</section>
-
-				<!-- ================================================= PHYSICAL SPACE -->
-
-				<section data-visibility="hidden" data-scene="ramac" data-background-image="assets/ramac.jpg" data-background-size="cover" data-background-opacity="0.4" data-credit="Photo : U.S. Army, domaine public">
-					<p class="label-top">IBM 350 · 1956</p>
-					<div class="huge">5 Mo</div>
-					<p class="fragment big-caption">≈ <span class="accent">1 tonne</span></p>
-					<aside class="notes">
-						IBM's first hard drive (the cabinet in the middle). 5 MB = about one phone photo. Weighed about a ton, size of two fridges.
-					</aside>
-				</section>
-
-				<section data-visibility="hidden" data-scene="floppy">
-					<h2>Ton cell en disquettes</h2>
-					<svg class="floppy-svg" viewBox="0 0 1200 520"></svg>
-					<aside class="notes">
-						128 GB / 1.44 MB ≈ 87,000 floppies. 3.3 mm each ≈ 290 m stack.
-						Mount Royal: 233 m. Even with the cross on top, the stack wins. (Verify floppy thickness.)
-					</aside>
-				</section>
-
-				<section data-scene="pigeon" data-credit="Photo : Hotcatssan, CC BY 4.0">
-					<h2>Afrique du Sud, 2009</h2>
-					<div class="race">
-						<img class="pigeon-img" src="assets/pigeon.jpg" alt="Pigeon en vol" />
-						<div class="race-bars">
-							<div class="race-row"><span class="race-name">Pigeon + carte 4 Go</span><div class="bar"><div class="fill pigeon-fill"></div></div><span class="pct p1">0 %</span></div>
-							<div class="race-row"><span class="race-name">Internet (ADSL)</span><div class="bar"><div class="fill adsl-fill"></div></div><span class="pct p2">0 %</span></div>
-						</div>
-					</div>
-					<span class="fragment" data-step></span>
-					<aside class="notes">
-						A company in South Africa was fed up with its slow internet. They raced a pigeon (Winston) carrying a 4 GB memory card ~80 km
-						against their ADSL line. Press to start the race. By the time the pigeon landed and the data was copied, the internet had sent about 4%. (Verify numbers.)
-					</aside>
-				</section>
-
-				<section data-visibility="hidden" data-scene="blackhole" data-credit="Image : Event Horizon Telescope, CC BY 4.0">
-					<div class="bh-layout">
-						<img class="bh-img" src="assets/black-hole.jpg" alt="Le trou noir M87" />
-						<div>
-							<p class="label-top">Le trou noir, 2019</p>
-							<div class="huge accent">5 Po</div>
-							<p class="fragment big-caption nowrap">½ tonne de disques durs</p>
-							<p class="fragment big-caption nowrap">expédiés par colis</p>
-						</div>
-					</div>
-					<aside class="notes">
-						5 petabytes = 5 million GB. Too big for the internet, so they physically shipped the hard drives. Faster than any connection.
-					</aside>
-				</section>
-
 				<!-- ================================================= OUTRO -->
 
 				<section data-scene="popup">
@@ -557,11 +538,7 @@
 					<h3>Crédits images</h3>
 					<ul class="credits">
 						<li>Earthrise, Apollo 8 : NASA / Bill Anders, domaine public</li>
-						<li>Core rope tester : Nova13, CC BY-SA 3.0 (Wikimedia Commons)</li>
-						<li>Margaret Hamilton : Draper Laboratory, domaine public (restauration : Adam Cuerden)</li>
-						<li>IBM 305 RAMAC : U.S. Army, domaine public</li>
 						<li>Pigeon : Hotcatssan, CC BY 4.0 (Wikimedia Commons)</li>
-						<li>Trou noir M87 : Event Horizon Telescope, CC BY 4.0</li>
 					</ul>
 				</section>
 
