@@ -321,6 +321,120 @@
 	border-radius: 24px;
 }
 
+/* ---------------------------------------------------------- hard drive */
+
+.hdd-layout {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 60px;
+}
+
+svg.hdd {
+	width: 430px;
+	height: auto;
+	flex: none;
+}
+
+.hdd-spin {
+	transform-box: view-box;
+	transform-origin: 240px 250px;
+	animation: hdd-spin 0.9s linear infinite;
+}
+
+.hdd-arm {
+	transform-box: view-box;
+	transform-origin: 440px 480px;
+	animation: hdd-swing 3.2s ease-in-out infinite alternate;
+}
+
+.hdd-head { fill: #e9ecf2; transition: fill 0.3s; }
+.writing .hdd-head { fill: var(--amber); filter: drop-shadow(0 0 8px var(--amber)); }
+
+@keyframes hdd-spin { to { transform: rotate(360deg); } }
+@keyframes hdd-swing { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
+.hdd-zoom {
+	position: relative;
+	width: 560px;
+	padding-top: 66px;
+}
+
+.hdd-track-head {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: 44px;
+	height: 60px;
+	transform: translateX(-50%);
+	background: #c9ced8;
+	clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+	transition: background 0.3s;
+}
+
+.writing .hdd-track-head {
+	background: var(--amber);
+	filter: drop-shadow(0 0 10px var(--amber));
+}
+
+.hdd-track {
+	position: relative;
+	height: 130px;
+	overflow: hidden;
+	mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.hdd-mw {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 48px;
+	will-change: transform;
+}
+
+.hdd-mag {
+	height: 84px;
+	border-radius: 8px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.hdd-mw.zero .hdd-mag { flex-direction: column-reverse; }
+.hdd-mw.flip .hdd-mag { animation: hdd-flip 0.35s; }
+
+@keyframes hdd-flip {
+	50% { transform: scaleY(0); }
+}
+
+.reveal .hdd-mag span {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	font-weight: 700;
+	color: rgba(0, 0, 0, 0.55);
+}
+
+.hdd-mag .n { background: var(--red); }
+.hdd-mag .s { background: #5b8cff; }
+
+.reveal .hdd-bit {
+	text-align: center;
+	font-size: 32px;
+	margin-top: 4px;
+}
+
+.reveal .hdd-read {
+	margin-top: 18px;
+	min-height: 1.2em;
+	font-size: 40px;
+	color: var(--cyan);
+	text-align: center;
+	letter-spacing: 0.05em;
+}
+
 /* ---------------------------------------------------------- a letter (ASCII table) */
 
 .ascii {

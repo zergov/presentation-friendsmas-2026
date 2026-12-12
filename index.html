@@ -60,6 +60,37 @@
 					</aside>
 				</section>
 
+				<section data-scene="hdd">
+					<h2>Un disque dur</h2>
+					<div class="hdd-layout">
+						<svg class="hdd" viewBox="0 0 520 560" aria-hidden="true">
+							<defs><radialGradient id="hdd-platter" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#f1f3f8"/><stop offset="0.55" stop-color="#bcc2cf"/><stop offset="1" stop-color="#7a8194"/></radialGradient></defs>
+							<rect x="8" y="8" width="504" height="544" rx="28" fill="#161827" stroke="#3a3d4d" stroke-width="4"/>
+							<g fill="#3a3d4d"><circle cx="36" cy="36" r="8"/><circle cx="484" cy="36" r="8"/><circle cx="36" cy="524" r="8"/><circle cx="484" cy="524" r="8"/></g>
+							<circle cx="240" cy="250" r="212" fill="url(#hdd-platter)"/>
+							<g class="hdd-spin"><g fill="none" stroke="rgba(20, 24, 40, 0.14)" stroke-width="2"><circle r="62" cx="240" cy="250"/><circle r="84" cx="240" cy="250"/><circle r="106" cx="240" cy="250"/><circle r="128" cx="240" cy="250"/><circle r="150" cx="240" cy="250"/><circle r="172" cx="240" cy="250"/><circle r="194" cx="240" cy="250"/></g><g fill="rgba(20, 24, 40, 0.35)"><rect x="197.4" y="314.1" width="18" height="6" rx="2" transform="rotate(207 206.4 317.1)"/><rect x="274.8" y="307.9" width="18" height="6" rx="2" transform="rotate(144 283.8 310.9)"/><rect x="187.3" y="186.1" width="18" height="6" rx="2" transform="rotate(324 196.3 189.1)"/><rect x="298.4" y="280.0" width="18" height="6" rx="2" transform="rotate(116 307.4 283.0)"/><rect x="157.9" y="230.2" width="18" height="6" rx="2" transform="rotate(283 166.9 233.2)"/><rect x="164.5" y="321.7" width="18" height="6" rx="2" transform="rotate(222 173.5 324.7)"/><rect x="324.4" y="282.6" width="18" height="6" rx="2" transform="rotate(111 333.4 285.6)"/><rect x="131.1" y="242.3" width="18" height="6" rx="2" transform="rotate(273 140.1 245.3)"/><rect x="328.2" y="270.3" width="18" height="6" rx="2" transform="rotate(103 337.2 273.3)"/><rect x="139.6" y="287.5" width="18" height="6" rx="2" transform="rotate(246 148.6 290.5)"/><rect x="344.2" y="300.1" width="18" height="6" rx="2" transform="rotate(115 353.2 303.1)"/><rect x="336.2" y="314.5" width="18" height="6" rx="2" transform="rotate(123 345.2 317.5)"/><rect x="119.8" y="304.1" width="18" height="6" rx="2" transform="rotate(243 128.8 307.1)"/><rect x="289.0" y="136.3" width="18" height="6" rx="2" transform="rotate(388 298.0 139.3)"/><rect x="320.1" y="334.7" width="18" height="6" rx="2" transform="rotate(135 329.1 337.7)"/><rect x="256.1" y="394.9" width="18" height="6" rx="2" transform="rotate(170 265.1 397.9)"/><rect x="126.6" y="139.3" width="18" height="6" rx="2" transform="rotate(316 135.6 142.3)"/><rect x="373.0" y="198.6" width="18" height="6" rx="2" transform="rotate(431 382.0 201.6)"/><rect x="98.3" y="177.1" width="18" height="6" rx="2" transform="rotate(298 107.3 180.1)"/><rect x="111.5" y="337.7" width="18" height="6" rx="2" transform="rotate(233 120.5 340.7)"/><rect x="404.1" y="221.0" width="18" height="6" rx="2" transform="rotate(441 413.1 224.0)"/><rect x="398.6" y="297.5" width="18" height="6" rx="2" transform="rotate(107 407.6 300.5)"/><rect x="341.2" y="111.1" width="18" height="6" rx="2" transform="rotate(399 350.2 114.1)"/><rect x="187.9" y="416.6" width="18" height="6" rx="2" transform="rotate(194 196.9 419.6)"/><rect x="338.9" y="384.8" width="18" height="6" rx="2" transform="rotate(142 347.9 387.8)"/><rect x="378.7" y="381.9" width="18" height="6" rx="2" transform="rotate(132 387.7 384.9)"/><rect x="159.2" y="433.6" width="18" height="6" rx="2" transform="rotate(201 168.2 436.6)"/><rect x="311.7" y="64.0" width="18" height="6" rx="2" transform="rotate(384 320.7 67.0)"/><rect x="315.3" y="428.4" width="18" height="6" rx="2" transform="rotate(155 324.3 431.4)"/><rect x="56.7" y="148.9" width="18" height="6" rx="2" transform="rotate(299 65.7 151.9)"/></g></g>
+							<circle cx="240" cy="250" r="36" fill="#5a5f70"/><circle cx="240" cy="250" r="14" fill="#2b2e3c"/>
+							<g class="hdd-arm">
+								<line x1="440" y1="480" x2="282" y2="150" stroke="#c9ced8" stroke-width="16" stroke-linecap="round"/>
+								<rect class="hdd-head" x="270" y="136" width="24" height="24" rx="4" transform="rotate(26 282 148)"/>
+								<circle cx="440" cy="480" r="32" fill="#6b7080"/><circle cx="440" cy="480" r="12" fill="#2b2e3c"/>
+							</g>
+						</svg>
+						<div class="fragment hdd-zoom">
+							<div class="hdd-track-head"></div>
+							<div class="hdd-track"></div>
+							<div class="hdd-read mono"></div>
+						</div>
+					</div>
+					<span class="fragment" data-step></span>
+					<aside class="notes">
+						Bits don't float in the air: they have to physically be somewhere. Inside a hard drive: a metal disc covered with billions of tiny magnets, spinning about 7200 times a minute. The arm moves the head over it, a bit like a record player.
+						Click: zoom in. Each tiny magnet points one way or the other: north up = 1, south up = 0. The head reads them as they pass under it.
+						Click: to write, the head becomes an electromagnet and flips the magnets. Here it's writing 01001100 over and over.
+						The head floats a few nanometres above the disc. Phones use chips (flash) instead: no moving parts, but same idea, billions of tiny switches.
+					</aside>
+				</section>
+
 				<section data-scene="byte">
 					<h2>8 bits = 1 byte</h2>
 					<div class="byte-row"></div>

@@ -258,6 +258,71 @@
 		},
 	};
 
+	/* ---------- hard drive: magnets read (and written) by the head */
+	scenes.hdd = {
+		N: 12, // magnets in the strip
+		W: 56, // px per magnet, gap included
+		HEAD: 280, // head position = middle of the 560px track
+		SPEED: 90, // px per second
+		PATTERN: "01001100",
+		setBit(m, b) {
+			m.bit = b;
+			m.el.classList.toggle("zero", !b);
+			$(".hdd-bit", m.el).textContent = b;
+		},
+		enter(slide, ctx) {
+			const track = $(".hdd-track", slide);
+			if (!track.children.length) {
+				for (let k = 0; k < this.N; k++) {
+					track.insertAdjacentHTML("beforeend",
+						'<div class="hdd-mw"><div class="hdd-mag"><span class="n">N</span><span class="s">S</span></div><div class="hdd-bit mono"></div></div>');
+				}
+			}
+			const rand = () => (Math.random() < 0.5 ? 1 : 0);
+			const mags = $$(".hdd-mw", track).map((el) => ({ el, prevC: null }));
+			mags.forEach((m) => this.setBit(m, rand()));
+			const read = $(".hdd-read", slide);
+			read.textContent = "";
+			let bits = "";
+			const span = this.N * this.W;
+			let s = 0;
+			let last = null;
+			ctx.loop((now) => {
+				if (last !== null) s += ((now - last) / 1000) * this.SPEED;
+				last = now;
+				mags.forEach((m, k) => {
+					const x = (((k * this.W - s) % span) + span) % span - this.W;
+					const c = x + 24;
+					if (m.prevC !== null && c > m.prevC) {
+						// wrapped around to the right, off-screen: new data
+						this.setBit(m, rand());
+					} else if (m.prevC !== null && m.prevC > this.HEAD && c <= this.HEAD) {
+						// passing under the head
+						if (slide.classList.contains("writing")) {
+							const b = Number(this.PATTERN[this.wi++ % this.PATTERN.length]);
+							if (b !== m.bit) {
+								m.el.classList.remove("flip");
+								void m.el.offsetWidth; // restart the flip animation
+								m.el.classList.add("flip");
+								m.bit = b;
+								ctx.timeout(() => this.setBit(m, b), 175);
+							}
+						}
+						bits = (bits + m.bit).slice(-16);
+						read.textContent = bits.length > 8 ? `${bits.slice(0, -8)} ${bits.slice(-8)}` : bits;
+					}
+					m.prevC = c;
+					m.el.style.transform = `translateX(${x}px)`;
+				});
+			});
+		},
+		step(slide, n) {
+			const writing = n >= 2;
+			if (writing && !slide.classList.contains("writing")) this.wi = 0;
+			slide.classList.toggle("writing", writing);
+		},
+	};
+
 	/* ---------- a letter: highlight L in the ASCII table */
 	scenes.ascii = {
 		step(slide, n) {
