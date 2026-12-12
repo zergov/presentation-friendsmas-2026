@@ -618,7 +618,7 @@ svg.save-icon {
 	transition: box-shadow 0.2s;
 }
 
-.ra-img div.hot { box-shadow: inset 0 0 0 2px var(--amber); }
+.ra-img div.hot { box-shadow: inset 0 0 0 2px var(--red); }
 
 .ra-runs {
 	width: 640px;
@@ -641,7 +641,7 @@ svg.save-icon {
 }
 
 .rc.on { opacity: 1; transform: none; }
-.rc.on:hover { background: #2a2d40; box-shadow: 0 0 0 2px var(--amber); cursor: default; }
+.rc.on:hover { background: #2a2d40; box-shadow: 0 0 0 2px var(--red); cursor: default; }
 
 .rc i {
 	display: inline-block;
