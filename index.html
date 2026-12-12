@@ -500,21 +500,37 @@
 					</aside>
 				</section>
 
-				<section data-scene="pigeon" data-credit="Photo : Hotcatssan, CC BY 4.0">
+				<section data-scene="pigeon">
 					<h2>Afrique du Sud, 2009</h2>
-					<div class="race">
-						<img class="pigeon-img" src="assets/pigeon.jpg" alt="Pigeon en vol" />
-						<div class="race-bars">
-							<div class="race-row"><span class="race-name">Pigeon + carte 4 Go</span><div class="bar"><div class="fill pigeon-fill"></div></div><span class="pct p1">0 %</span></div>
-							<div class="race-row"><span class="race-name">Internet (ADSL)</span><div class="bar"><div class="fill adsl-fill"></div></div><span class="pct p2">0 %</span></div>
-						</div>
-					</div>
+					<svg class="wire wire-tall" viewBox="0 0 1000 300" aria-hidden="true">
+						<path class="wire-cable" d="M130 222 Q500 292 870 222"/>
+						<g class="wire-pc"><rect x="20" y="180" width="110" height="74" rx="8"/><rect x="34" y="192" width="82" height="50" rx="3" class="wire-screen"/><path d="M60 254 h30 l8 22 h-46 z"/></g>
+						<g class="wire-pc"><rect x="870" y="180" width="110" height="74" rx="8"/><rect x="884" y="192" width="82" height="50" rx="3" class="wire-screen"/><path d="M910 254 h30 l8 22 h-46 z"/></g>
+						<g class="wire-bits"></g>
+						<g class="pigeon" transform="translate(75 158)">
+							<g stroke="#f4a259" stroke-width="3" stroke-linecap="round"><path d="M-4 18 v6"/><path d="M6 18 v6"/></g>
+							<path d="M-30 -8 L-54 -4 L-30 8 Z" fill="#6b7080"/>
+							<ellipse cx="0" cy="0" rx="38" ry="22" fill="#9aa0b8"/>
+							<ellipse cx="6" cy="8" rx="26" ry="11" fill="#b8bdc9"/>
+							<ellipse cx="26" cy="-9" rx="12" ry="13" fill="#5aa88f"/>
+							<circle cx="36" cy="-20" r="12" fill="#8a90a0"/>
+							<circle cx="40" cy="-23" r="3" fill="#ff8a3d"/><circle cx="40.5" cy="-23" r="1.3" fill="#05060f"/>
+							<path d="M47 -21 L58 -18 L47 -15 Z" fill="#f4c27a"/>
+							<path class="pigeon-wing" d="M-4 -8 Q-22 -48 -46 -40 Q-28 -22 -4 -1 Z" fill="#7d8496"/>
+							<g class="pigeon-key" transform="translate(-10 -27)">
+								<rect x="16" y="-4" width="11" height="9" rx="1" fill="#c9ced8"/>
+								<rect x="-18" y="-8" width="35" height="17" rx="4" fill="#2a5cff"/>
+								<text x="0" y="4.5" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="#fff">4 Go</text>
+							</g>
+						</g>
+					</svg>
 					<p class="big-caption race-time">Pigeon : <span class="accent">2 h 07 min</span> · Internet : <span class="accent-red">4 %</span></p>
 					<span class="fragment" data-step></span>
 					<aside class="notes">
-						So in 2009, a company in South Africa fed up with its slow internet tried something else: move the bytes in the real world. They strapped a 4 GB memory card to a pigeon (Winston) and raced it ~80 km against their ADSL line.
-						Press to start the race. The pigeon flew it in about an hour; with the copying, about 2 hours. In that time, the internet had sent about 4% of the data.
-						When the race ends, the result shows: 2 h 07 min in total for the pigeon (as reported at the time, flight + copying the card), 4% for the internet.
+						So in 2009, a company in South Africa fed up with its slow internet tried something else: instead of sending the bytes a few at a time down the wire, move all of them at once, in the real world.
+						They put a 4 GB memory card on a pigeon (Winston) and raced it ~80 km against their ADSL line.
+						Click: off it goes. One big blob of bytes, flying. About an hour of flight; with copying the card, about 2 hours. In that time, the internet had sent about 4% of the data.
+						When it lands: 2 h 07 min in total for the pigeon (as reported at the time, flight + copying the card), 4% for the internet.
 						Nerd bonus: there's an official internet standard for this, RFC 1149 (April 1st 1990): "IP over Avian Carriers", sending internet data by pigeon.
 					</aside>
 				</section>
@@ -590,7 +606,6 @@
 				<section data-scene="credits">
 					<h3>Crédits images</h3>
 					<ul class="credits">
-						<li>Pigeon : Hotcatssan, CC BY 4.0 (Wikimedia Commons)</li>
 						<li>Icône WinRAR : win.rar GmbH (marque de commerce)</li>
 					</ul>
 				</section>

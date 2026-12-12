@@ -1049,6 +1049,37 @@
 		},
 	};
 
+	/* ---------- bits crawling one by one along a cable (quadratic curve P0 -> C -> P1) */
+	function trickleBits(g, ctx, P0, C, P1) {
+		g.innerHTML = "";
+		const at = (t) => [0, 1].map((k) => (1 - t) * (1 - t) * P0[k] + 2 * (1 - t) * t * C[k] + t * t * P1[k]);
+		const bits = [];
+		let last = null, nextBit = 0;
+		ctx.loop((now) => {
+			const dt = last === null ? 0 : (now - last) / 1000;
+			last = now;
+			if (now >= nextBit) {
+				const el = document.createElementNS("http://www.w3.org/2000/svg", "text");
+				el.textContent = Math.random() < 0.5 ? "0" : "1";
+				g.appendChild(el);
+				bits.push({ el, t: 0 });
+				nextBit = now + 450 + Math.random() * 300;
+			}
+			for (let i = bits.length - 1; i >= 0; i--) {
+				const b = bits[i];
+				b.t += dt / 9; // 9 s to cross
+				if (b.t >= 1) {
+					b.el.remove();
+					bits.splice(i, 1);
+					continue;
+				}
+				const [x, y] = at(b.t);
+				b.el.setAttribute("x", x.toFixed(1));
+				b.el.setAttribute("y", (y - 10).toFixed(1));
+			}
+		});
+	}
+
 	/* ---------- sending bytes: a 4 GB upload that takes 2 days, in real time */
 	scenes.wire = {
 		TOTAL: 2 * 86400, // seconds for the whole file
@@ -1061,64 +1092,61 @@
 		enter(slide, ctx) {
 			const meta = $(".send-meta", slide);
 			const fill = $(".send-fill", slide);
-			const g = $(".wire-bits", slide);
-			g.innerHTML = "";
-			// point on the cable (quadratic curve) at t in [0, 1]
-			const P0 = [130, 62], C = [500, 132], P1 = [870, 62];
-			const at = (t) => [0, 1].map((k) => (1 - t) * (1 - t) * P0[k] + 2 * (1 - t) * t * C[k] + t * t * P1[k]);
-			const bits = [];
-			let start = null, last = null, nextBit = 0;
+			trickleBits($(".wire-bits", slide), ctx, [130, 62], [500, 132], [870, 62]);
+			let start = null;
 			ctx.loop((now) => {
-				if (start === null) start = last = now;
-				const dt = (now - last) / 1000;
-				last = now;
+				if (start === null) start = now;
 				const elapsed = (now - start) / 1000;
 				const pct = (100 * elapsed) / this.TOTAL;
 				fill.style.width = `${pct}%`;
 				meta.textContent = `${pct.toFixed(3).replace(".", ",")} % · Temps restant : ${this.remaining(this.TOTAL - elapsed)}`;
-				// bits crawling along the cable, one after another
-				if (now >= nextBit) {
-					const el = document.createElementNS("http://www.w3.org/2000/svg", "text");
-					el.textContent = Math.random() < 0.5 ? "0" : "1";
-					g.appendChild(el);
-					bits.push({ el, t: 0 });
-					nextBit = now + 450 + Math.random() * 300;
-				}
-				for (let i = bits.length - 1; i >= 0; i--) {
-					const b = bits[i];
-					b.t += dt / 9; // 9 s to cross
-					if (b.t >= 1) {
-						b.el.remove();
-						bits.splice(i, 1);
-						continue;
-					}
-					const [x, y] = at(b.t);
-					b.el.setAttribute("x", x.toFixed(1));
-					b.el.setAttribute("y", (y - 10).toFixed(1));
-				}
 			});
 		},
 	};
 
-	/* ---------- pigeon vs ADSL */
+	/* ---------- pigeon: the whole 4 GB flies over the cable in one go */
 	scenes.pigeon = {
-		set(slide, p) {
-			$(".pigeon-fill", slide).style.width = `${100 * p}%`;
-			$(".adsl-fill", slide).style.width = `${4 * p}%`;
-			$(".p1", slide).textContent = `${Math.round(100 * p)} %`;
-			$(".p2", slide).textContent = `${Math.round(4 * p)} %`;
+		FLIGHT: 5000, // ms
+		FROM: [75, 158], // sitting on the left computer
+		TO: [925, 158], // landing on the right one
+		enter(slide, ctx) {
+			const bird = $(".pigeon", slide);
+			const wing = $(".pigeon-wing", slide);
+			const result = $(".race-time", slide);
+			trickleBits($(".wire-bits", slide), ctx, [130, 222], [500, 292], [870, 222]);
+			const place = (p, now) => {
+				const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+				const x = this.FROM[0] + (this.TO[0] - this.FROM[0]) * e;
+				const y = this.FROM[1] - Math.sin(Math.PI * p) * 120 + (this.flyStart !== null ? Math.sin(now / 90) * 3 : 0);
+				bird.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+			};
+			ctx.loop((now) => {
+				if (this.flyStart !== null) {
+					const p = Math.min(1, (now - this.flyStart) / this.FLIGHT);
+					place(p, now);
+					wing.setAttribute("transform", `rotate(${(Math.sin(now / 45) * 35 - 5).toFixed(1)} -4 -6)`);
+					if (p >= 1) {
+						this.flyStart = null;
+						this.p = 1;
+						result.classList.add("show");
+					}
+				} else {
+					place(this.p, now);
+					wing.setAttribute("transform", "rotate(-40 -4 -6)"); // folded along the body
+				}
+			});
 		},
 		step(slide, n, ctx, initial) {
 			const result = $(".race-time", slide);
-			ctx.cancelAnimation();
 			result.classList.remove("show");
-			if (n === 0) return this.set(slide, 0);
+			this.flyStart = null;
+			if (n === 0) return void (this.p = 0);
 			if (initial) {
-				result.classList.add("show");
-				return this.set(slide, 1);
+				this.p = 1;
+				return result.classList.add("show");
 			}
-			// show how long it took once the race is over
-			ctx.animate(5000, (p) => this.set(slide, p), () => result.classList.add("show"));
+			this.p = 0;
+			this.flyStart = performance.now();
 		},
 	};
 
