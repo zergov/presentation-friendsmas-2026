@@ -311,13 +311,21 @@
 		step(slide, n, ctx, initial) {
 			const trips = $$(".ftrip", slide);
 			const cells = $$(".fi", slide);
+			const prev = initial ? null : this.prevN;
+			this.prevN = n;
 			(this.timers || []).forEach((t) => ctx.clear(t));
 			this.timers = [];
 			slide.classList.toggle("s1", n >= 1);
 			slide.classList.toggle("s2", n >= 2);
+			slide.classList.toggle("s4", n >= 4);
+			// click 4: show every byte in binary
+			$$(".fb", slide).forEach((el) => {
+				el.dataset.dec ??= el.textContent;
+				el.textContent = n >= 4 ? Number(el.dataset.dec).toString(2).padStart(8, "0") : el.dataset.dec;
+			});
 			trips.forEach((t) => t.classList.remove("cur"));
 			if (n < 3) return cells.forEach((c) => c.classList.remove("on"));
-			if (initial) return cells.forEach((c) => c.classList.add("on"));
+			if (n > 3 || prev !== 2) return cells.forEach((c) => c.classList.add("on"));
 			// click 3: read the colours in order and place them on the grid
 			cells.forEach((c, i) => {
 				c.classList.remove("on");

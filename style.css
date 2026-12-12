@@ -428,6 +428,12 @@
 .s2 .ftrip .sw { width: 16px; margin-right: 6px; }
 .ftrip.cur { background: rgba(92, 225, 255, 0.25); }
 
+/* click 4: plain binary, no colours or labels */
+.reveal .s4 .file-bytes { font-size: 18px; }
+.s4 .fb.hdr { color: inherit; font-weight: 400; min-width: 0; }
+.s4 .fb.hdr::before { opacity: 0; }
+.s4 .ftrip .sw { width: 0; margin-right: 0; }
+
 .file-img {
 	display: grid;
 	grid-template-columns: repeat(5, 56px);

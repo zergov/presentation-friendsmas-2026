@@ -190,11 +190,13 @@
 					<span class="fragment" data-step></span>
 					<span class="fragment" data-step></span>
 					<span class="fragment" data-step></span>
+					<span class="fragment" data-step></span>
 					<aside class="notes">
 						What's actually saved in the file? Just this: a list of 77 numbers. Nothing else.
 						Click: the first two bytes are the "header": width 5, height 5. That's a rule we humans agreed on: the file starts by saying how big the picture is.
 						Click: then come the colours. 3 bytes per pixel, row after row.
 						Click: the computer reads them in order and puts them back on the grid, 5 per row (because the header said 5).
+						Click: and this is what's really in the file: just bits. No colours, no labels. The meaning only comes from the rules we agreed on.
 						If a program read it with different rules, you'd get garbage. Real formats (JPG, PNG) have a bigger header and squeeze the colours (more on that later), but it's the same idea: bytes, packed the way everyone agreed.
 					</aside>
 				</section>
