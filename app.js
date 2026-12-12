@@ -258,6 +258,79 @@
 		},
 	};
 
+	/* ---------- a tiny 5x5 picture, shared by the image and image-file slides */
+	const TREE5 = (() => {
+		const P = { N: [16, 24, 64], Y: [255, 200, 40], G: [30, 140, 60], R: [220, 40, 50], B: [120, 70, 30] };
+		const rows = ["NNYNN", "NNGNN", "NGRGN", "GGGRG", "NNBNN"];
+		return { w: 5, h: 5, px: rows.join("").split("").map((k) => P[k]) };
+	})();
+	const rgbCss = (p) => `rgb(${p.join(", ")})`;
+	const isLight = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b > 140;
+
+	/* ---------- an image: colours side by side, row by row */
+	scenes.image = {
+		enter(slide) {
+			const grid = $(".img-grid", slide);
+			if (!grid.children.length) {
+				TREE5.px.forEach((p) => {
+					grid.insertAdjacentHTML("beforeend",
+						`<div class="ic ${isLight(p) ? "light" : "dark"}" style="--c: ${rgbCss(p)}">${p.map((v) => `<span>${v}</span>`).join("")}</div>`);
+				});
+			}
+		},
+		step(slide, n, ctx, initial) {
+			const grid = $(".img-grid", slide);
+			const cells = $$(".ic", grid);
+			(this.timers || []).forEach((t) => ctx.clear(t));
+			this.timers = [];
+			grid.classList.toggle("packed", n >= 2);
+			if (n === 0) return cells.forEach((c, i) => c.classList.toggle("on", i === 0));
+			if (n >= 2 || initial) return cells.forEach((c) => c.classList.add("on"));
+			// click 1: fill the rest one by one, in reading order
+			cells.forEach((c, i) => {
+				if (i === 0) return;
+				c.classList.remove("on");
+				this.timers.push(ctx.timeout(() => c.classList.add("on"), i * 110));
+			});
+		},
+	};
+
+	/* ---------- an image file: header (width, height) then the colours */
+	scenes.imgfile = {
+		enter(slide) {
+			const bytes = $(".file-bytes", slide);
+			if (!bytes.children.length) {
+				const hdr = `<span class="fb hdr" data-label="largeur">${TREE5.w}</span> <span class="fb hdr" data-label="hauteur">${TREE5.h}</span>`;
+				const trips = TREE5.px.map((p) =>
+					`<span class="ftrip" style="--c: ${rgbCss(p)}"><i class="sw"></i>${p.map((v) => `<span class="fb">${v}</span>`).join(" ")}</span>`);
+				bytes.innerHTML = [hdr, ...trips].join(" ");
+				const img = $(".file-img", slide);
+				img.innerHTML = TREE5.px.map((p) => `<div class="fi" style="--c: ${rgbCss(p)}"></div>`).join("");
+			}
+		},
+		step(slide, n, ctx, initial) {
+			const trips = $$(".ftrip", slide);
+			const cells = $$(".fi", slide);
+			(this.timers || []).forEach((t) => ctx.clear(t));
+			this.timers = [];
+			slide.classList.toggle("s1", n >= 1);
+			slide.classList.toggle("s2", n >= 2);
+			trips.forEach((t) => t.classList.remove("cur"));
+			if (n < 3) return cells.forEach((c) => c.classList.remove("on"));
+			if (initial) return cells.forEach((c) => c.classList.add("on"));
+			// click 3: read the colours in order and place them on the grid
+			cells.forEach((c, i) => {
+				c.classList.remove("on");
+				this.timers.push(ctx.timeout(() => {
+					trips.forEach((t) => t.classList.remove("cur"));
+					trips[i].classList.add("cur");
+					c.classList.add("on");
+					if (i === cells.length - 1) this.timers.push(ctx.timeout(() => trips[i].classList.remove("cur"), 400));
+				}, i * 180));
+			});
+		},
+	};
+
 	/* ---------- hard drive: magnets read (and written) by the head */
 	scenes.hdd = {
 		N: 12, // magnets in the strip

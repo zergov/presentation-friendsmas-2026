@@ -321,6 +321,120 @@
 	border-radius: 24px;
 }
 
+/* ---------------------------------------------------------- an image = colours side by side */
+
+.img-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 88px);
+	grid-auto-rows: 88px;
+	gap: 8px;
+	justify-content: center;
+	transition: gap 0.8s;
+}
+
+.ic {
+	border: 2px dashed #2a2d3e;
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-family: "Space Mono", monospace;
+	font-size: 18px;
+	line-height: 1.15;
+	transition: background 0.3s, border-color 0.3s, border-radius 0.8s, transform 0.3s;
+}
+
+.ic span { opacity: 0; transition: opacity 0.4s; }
+.ic.on { background: var(--c); border: 2px solid var(--c); transform: scale(1); }
+.ic.on span { opacity: 1; }
+.ic.light { color: rgba(0, 0, 0, 0.75); }
+.ic.dark { color: rgba(255, 255, 255, 0.9); }
+
+.img-grid.packed { gap: 0; }
+.img-grid.packed .ic { border-radius: 0; }
+.img-grid.packed .ic span { opacity: 0; }
+
+/* ---------------------------------------------------------- an image file */
+
+.file-layout {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 50px;
+}
+
+.file-box {
+	width: 720px;
+	padding: 40px 28px 24px;
+	background: #111320;
+	border-radius: 16px;
+	text-align: left;
+}
+
+.reveal .file-bytes {
+	font-size: 24px;
+	line-height: 1.75;
+	color: var(--fg);
+}
+
+.fb { transition: color 0.4s; }
+
+.fb.hdr { position: relative; }
+
+.fb.hdr::before {
+	content: attr(data-label);
+	position: absolute;
+	left: 50%;
+	top: -30px;
+	transform: translateX(-50%);
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 16px;
+	color: var(--amber);
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity 0.4s;
+}
+
+.s1 .fb.hdr { color: var(--amber); font-weight: 700; }
+.s1 .fb.hdr::before { opacity: 1; }
+
+.ftrip {
+	white-space: nowrap;
+	border-radius: 6px;
+	padding: 2px 0;
+	transition: background 0.2s;
+}
+
+.ftrip .sw {
+	display: inline-block;
+	width: 0;
+	height: 16px;
+	margin-right: 0;
+	border-radius: 4px;
+	background: var(--c);
+	vertical-align: -1px;
+	transition: width 0.4s, margin 0.4s;
+}
+
+.s2 .ftrip .sw { width: 16px; margin-right: 6px; }
+.ftrip.cur { background: rgba(92, 225, 255, 0.25); }
+
+.file-img {
+	display: grid;
+	grid-template-columns: repeat(5, 56px);
+	grid-auto-rows: 56px;
+	flex: none;
+}
+
+.fi {
+	outline: 1px dashed #2a2d3e;
+	outline-offset: -1px;
+	transition: background 0.2s;
+}
+
+.fi.on { background: var(--c); outline-color: transparent; }
+
 /* ---------------------------------------------------------- hard drive */
 
 .hdd-layout {
