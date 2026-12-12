@@ -1523,14 +1523,3 @@ canvas.fry {
 	color: var(--fg);
 }
 
-/* ---------------------------------------------------------- credits */
-
-.reveal ul.credits {
-	font-size: 28px;
-	color: var(--dim);
-	line-height: 1.6;
-	list-style: none;
-	margin: 0;
-	text-align: left;
-	display: inline-block;
-}
