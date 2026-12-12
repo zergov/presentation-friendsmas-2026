@@ -573,6 +573,94 @@
 		},
 	};
 
+	/* ---------- overflow intro: a glass filling with bits until it spills */
+	scenes.overflow = {
+		enter(slide, ctx) {
+			const canvas = $(".overflow-canvas", slide);
+			const c = canvas.getContext("2d");
+			const W = 700, H = 620;
+			const TOP = 170, BOT = 560, TL = 225, TR = 475, BL = 265, BR = 435; // glass corners
+			const bit = () => (Math.random() < 0.5 ? "0" : "1");
+			// digits that make up the "liquid", revealed as the level rises
+			const cells = [];
+			for (let y = BOT - 14; y > TOP; y -= 22) {
+				for (let x = TL + 8; x < TR; x += 16) cells.push({ x, y, ch: bit() });
+			}
+			const glass = () => {
+				c.beginPath();
+				c.moveTo(TL, TOP);
+				c.lineTo(BL, BOT);
+				c.lineTo(BR, BOT);
+				c.lineTo(TR, TOP);
+			};
+			let level = BOT;
+			let last = null;
+			const drops = [];
+			c.textAlign = "center";
+			c.textBaseline = "middle";
+
+			ctx.loop((now) => {
+				const dt = last === null ? 0 : Math.min(0.05, (now - last) / 1000);
+				last = now;
+				const full = level <= TOP + 2;
+
+				// a stream pouring in from the top
+				drops.push({ x: W / 2 + (Math.random() - 0.5) * 14, y: -10, vx: 0, vy: 220 + Math.random() * 80, ch: bit(), pour: true });
+				// once full: bits spill over both sides of the rim
+				if (full) {
+					for (const side of [-1, 1]) {
+						drops.push({
+							x: side < 0 ? TL - 4 : TR + 4, y: TOP - 6,
+							vx: side * (50 + Math.random() * 90), vy: -40 + Math.random() * 60,
+							ch: bit(), pour: false,
+						});
+					}
+				}
+				for (let i = drops.length - 1; i >= 0; i--) {
+					const d = drops[i];
+					d.vy += 900 * dt;
+					d.x += d.vx * dt;
+					d.y += d.vy * dt;
+					if (d.pour && d.y >= level) {
+						drops.splice(i, 1);
+						if (!full) level = Math.max(TOP, level - 1.4);
+					} else if (d.y > H + 20) {
+						drops.splice(i, 1);
+					}
+				}
+				for (let k = 0; k < 4; k++) {
+					const cell = cells[Math.floor(Math.random() * cells.length)];
+					cell.ch = bit();
+				}
+
+				c.clearRect(0, 0, W, H);
+				// liquid of bits, clipped to the inside of the glass
+				c.save();
+				glass();
+				c.closePath();
+				c.clip();
+				c.fillStyle = "rgba(92, 225, 255, 0.16)";
+				c.fillRect(0, level, W, H - level);
+				c.fillStyle = "#5ce1ff";
+				c.font = "700 18px 'Space Mono', monospace";
+				for (const cell of cells) if (cell.y >= level + 6) c.fillText(cell.ch, cell.x, cell.y);
+				c.fillRect(0, level, W, 3);
+				c.restore();
+				// falling bits
+				c.fillStyle = "#5ce1ff";
+				c.font = "700 20px 'Space Mono', monospace";
+				for (const d of drops) c.fillText(d.ch, d.x, d.y);
+				// the glass
+				c.strokeStyle = "#f4f1ea";
+				c.lineWidth = 6;
+				c.lineJoin = "round";
+				c.lineCap = "round";
+				glass();
+				c.stroke();
+			});
+		},
+	};
+
 	/* ---------- time: a counter of seconds since 1970 */
 	scenes.time = {
 		dateFmt: new Intl.DateTimeFormat("fr-CA", {

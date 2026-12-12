@@ -902,6 +902,15 @@ svg.hdd {
 	background: #000;
 }
 
+/* ---------------------------------------------------------- overflow intro: a glass of bits */
+
+canvas.overflow-canvas {
+	display: block;
+	width: 700px;
+	height: 620px;
+	margin: 0 auto;
+}
+
 /* ---------------------------------------------------------- time as a counter */
 
 .reveal .clock {
