@@ -862,59 +862,6 @@
 		},
 	};
 
-	/* ---------- Pac-Man level 256: clean left half, garbage right half */
-	scenes.glitch = {
-		enter(slide, ctx) {
-			const canvas = $(".glitch-canvas", slide);
-			const c = canvas.getContext("2d");
-			const W = 1280, H = 720, T = 40;
-			const COLORS = ["#ff4d5e", "#ffc857", "#5ce1ff", "#4dff9a", "#ff7ad9", "#ffffff", "#2e5bff", "#ff8a3d"];
-			const GLYPHS = "ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&@?!=<>";
-
-			// left half: a calm, generic maze
-			c.fillStyle = "#000";
-			c.fillRect(0, 0, W, H);
-			c.strokeStyle = "#2e5bff";
-			c.lineWidth = 6;
-			const block = (x, y, w, h) => {
-				c.beginPath();
-				c.roundRect(x, y, w, h, 12);
-				c.stroke();
-			};
-			block(20, 20, W / 2 - 20, H - 40);
-			for (let gx = 0; gx < 4; gx++) {
-				for (let gy = 0; gy < 4; gy++) {
-					if ((gx + gy) % 3 === 0) continue;
-					block(70 + gx * 140, 70 + gy * 150, 90, 60 + ((gx * gy) % 2) * 50);
-				}
-			}
-			c.fillStyle = "#ffd6b0";
-			for (let x = 45; x < W / 2 - 10; x += 35) {
-				for (let y = 45; y < H - 30; y += 50) {
-					const d = c.getImageData(x, y, 1, 1).data;
-					if (d[2] < 100) c.fillRect(x - 3, y - 3, 6, 6);
-				}
-			}
-
-			// right half: random tiles, constantly changing
-			const garbage = (count) => {
-				for (let i = 0; i < count; i++) {
-					const x = W / 2 + Math.floor(Math.random() * (W / 2 / T)) * T;
-					const y = Math.floor(Math.random() * (H / T)) * T;
-					c.fillStyle = Math.random() < 0.45 ? "#000" : COLORS[(Math.random() * COLORS.length) | 0];
-					c.fillRect(x, y, T, T);
-					if (Math.random() < 0.6) {
-						c.fillStyle = COLORS[(Math.random() * COLORS.length) | 0];
-						c.font = 'bold 32px "Space Mono", monospace';
-						c.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], x + 10, y + 31);
-					}
-				}
-			};
-			garbage(400);
-			ctx.interval(() => garbage(25), 90);
-		},
-	};
-
 	/* ---------- Ariane 5: T+ 37 s, boom */
 	scenes.ariane = {
 		step(slide, n, ctx, initial) {

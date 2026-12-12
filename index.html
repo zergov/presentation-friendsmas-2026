@@ -440,15 +440,13 @@
 					</aside>
 				</section>
 
-				<section data-scene="glitch" data-background-color="#000">
-					<canvas class="glitch-canvas" width="1280" height="720"></canvas>
-					<div class="glitch-label">
-						<div class="mono">NIVEAU 256</div>
-						<p class="caption">Pac-Man · le niveau est rangé dans 1 byte</p>
-					</div>
+				<section data-scene="pacman"
+					data-background-iframe="https://www.youtube-nocookie.com/embed/FcI42czB2q4?autoplay=1&mute=1&controls=0&loop=1&playlist=FcI42czB2q4&rel=0"
+					data-background-color="#000">
 					<aside class="notes">
-						Pac-Man stores the level number in 1 byte (max 255). Reach level 256: the game draws garbage over half the screen.
-						The level can't be finished. It's called the "kill screen".
+						Real footage: Pac-Man, level 256. The game stores the level number in 1 byte (max 255).
+						Reach level 256: the counter overflows and the game draws garbage over half the screen. The level can't be finished. It's called the "kill screen".
+						Video background only works when served over http (GitHub Pages is fine), not when opening the file directly.
 					</aside>
 				</section>
 
