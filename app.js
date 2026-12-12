@@ -1109,10 +1109,16 @@
 			$(".p2", slide).textContent = `${Math.round(4 * p)} %`;
 		},
 		step(slide, n, ctx, initial) {
+			const result = $(".race-time", slide);
 			ctx.cancelAnimation();
+			result.classList.remove("show");
 			if (n === 0) return this.set(slide, 0);
-			if (initial) return this.set(slide, 1);
-			ctx.animate(5000, (p) => this.set(slide, p));
+			if (initial) {
+				result.classList.add("show");
+				return this.set(slide, 1);
+			}
+			// show how long it took once the race is over
+			ctx.animate(5000, (p) => this.set(slide, p), () => result.classList.add("show"));
 		},
 	};
 

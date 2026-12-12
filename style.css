@@ -685,6 +685,16 @@ svg.wire {
 .wire-pc .wire-screen { fill: #0d1a2b; stroke: none; }
 .wire-bits text { fill: var(--cyan); font-family: "Space Mono", monospace; font-size: 22px; font-weight: 700; text-anchor: middle; }
 
+/* ---------------------------------------------------------- pigeon race result */
+
+.reveal .race-time {
+	margin-top: 36px;
+	opacity: 0;
+	transition: opacity 0.8s;
+}
+
+.reveal .race-time.show { opacity: 1; }
+
 /* ---------------------------------------------------------- hard drive */
 
 .hdd-layout {
