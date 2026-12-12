@@ -449,6 +449,16 @@
 
 .fi.on { background: var(--c); outline-color: transparent; }
 
+/* ---------------------------------------------------------- save icon (question before the hard drive) */
+
+svg.save-icon {
+	width: 380px;
+	height: 380px;
+	filter: drop-shadow(0 0 40px rgba(92, 225, 255, 0.25));
+}
+
+.save-body { fill: var(--cyan); }
+
 /* ---------------------------------------------------------- hard drive */
 
 .hdd-layout {
