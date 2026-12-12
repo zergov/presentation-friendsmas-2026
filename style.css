@@ -653,6 +653,38 @@ svg.save-icon {
 
 .packed .ra-layout ~ .run-size .rs-after { transition-delay: 0s; }
 
+/* ---------------------------------------------------------- sending bytes over a wire (slow) */
+
+.reveal .send-popup { width: 820px; }
+
+.reveal .send-bar {
+	height: 34px;
+	margin-top: 10px;
+	border-radius: 17px;
+	background: #55555f;
+	overflow: hidden;
+}
+
+.reveal .send-fill {
+	width: 0;
+	min-width: 8px;
+	height: 100%;
+	border-radius: 17px;
+	background: #4ea3ff;
+}
+
+svg.wire {
+	display: block;
+	width: 1000px;
+	height: 150px;
+	margin: 30px auto 0;
+}
+
+.wire-cable { fill: none; stroke: #3a3d4d; stroke-width: 6; stroke-linecap: round; }
+.wire-pc rect, .wire-pc path { fill: #1a1d2e; stroke: #9aa0b8; stroke-width: 3; }
+.wire-pc .wire-screen { fill: #0d1a2b; stroke: none; }
+.wire-bits text { fill: var(--cyan); font-family: "Space Mono", monospace; font-size: 22px; font-weight: 700; text-anchor: middle; }
+
 /* ---------------------------------------------------------- hard drive */
 
 .hdd-layout {

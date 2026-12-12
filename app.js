@@ -1049,6 +1049,57 @@
 		},
 	};
 
+	/* ---------- sending bytes: a 4 GB upload that takes 2 days, in real time */
+	scenes.wire = {
+		TOTAL: 2 * 86400, // seconds for the whole file
+		remaining(s) {
+			s = Math.max(0, Math.ceil(s));
+			const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
+			const m = Math.floor((s % 3600) / 60), sec = s % 60;
+			return `${d} j ${h} h ${m} min ${sec} s`;
+		},
+		enter(slide, ctx) {
+			const meta = $(".send-meta", slide);
+			const fill = $(".send-fill", slide);
+			const g = $(".wire-bits", slide);
+			g.innerHTML = "";
+			// point on the cable (quadratic curve) at t in [0, 1]
+			const P0 = [130, 62], C = [500, 132], P1 = [870, 62];
+			const at = (t) => [0, 1].map((k) => (1 - t) * (1 - t) * P0[k] + 2 * (1 - t) * t * C[k] + t * t * P1[k]);
+			const bits = [];
+			let start = null, last = null, nextBit = 0;
+			ctx.loop((now) => {
+				if (start === null) start = last = now;
+				const dt = (now - last) / 1000;
+				last = now;
+				const elapsed = (now - start) / 1000;
+				const pct = (100 * elapsed) / this.TOTAL;
+				fill.style.width = `${pct}%`;
+				meta.textContent = `${pct.toFixed(3).replace(".", ",")} % · Temps restant : ${this.remaining(this.TOTAL - elapsed)}`;
+				// bits crawling along the cable, one after another
+				if (now >= nextBit) {
+					const el = document.createElementNS("http://www.w3.org/2000/svg", "text");
+					el.textContent = Math.random() < 0.5 ? "0" : "1";
+					g.appendChild(el);
+					bits.push({ el, t: 0 });
+					nextBit = now + 450 + Math.random() * 300;
+				}
+				for (let i = bits.length - 1; i >= 0; i--) {
+					const b = bits[i];
+					b.t += dt / 9; // 9 s to cross
+					if (b.t >= 1) {
+						b.el.remove();
+						bits.splice(i, 1);
+						continue;
+					}
+					const [x, y] = at(b.t);
+					b.el.setAttribute("x", x.toFixed(1));
+					b.el.setAttribute("y", (y - 10).toFixed(1));
+				}
+			});
+		},
+	};
+
 	/* ---------- pigeon vs ADSL */
 	scenes.pigeon = {
 		set(slide, p) {
