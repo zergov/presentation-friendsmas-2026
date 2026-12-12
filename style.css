@@ -348,8 +348,9 @@
 .ic span { opacity: 0; transition: opacity 0.4s; }
 .ic.on { background: var(--c); border: 2px solid var(--c); transform: scale(1); }
 .ic.on span { opacity: 1; }
-.ic.light { color: rgba(0, 0, 0, 0.75); }
-.ic.dark { color: rgba(255, 255, 255, 0.9); }
+/* text colour that reads on the pixel (not .light/.dark: .light is the RGB slide's circles) */
+.ic.ink-dark { color: rgba(0, 0, 0, 0.75); }
+.ic.ink-light { color: rgba(255, 255, 255, 0.9); }
 
 .img-grid.packed { gap: 0; }
 .img-grid.packed .ic { border-radius: 0; }
@@ -380,7 +381,14 @@
 
 .fb { transition: color 0.4s; }
 
-.fb.hdr { position: relative; }
+/* header bytes widen when labelled, so "largeur" and "hauteur" don't overlap */
+.fb.hdr {
+	position: relative;
+	display: inline-block;
+	min-width: 0;
+	text-align: center;
+	transition: color 0.4s, min-width 0.4s;
+}
 
 .fb.hdr::before {
 	content: attr(data-label);
@@ -396,7 +404,7 @@
 	transition: opacity 0.4s;
 }
 
-.s1 .fb.hdr { color: var(--amber); font-weight: 700; }
+.s1 .fb.hdr { color: var(--amber); font-weight: 700; min-width: 96px; }
 .s1 .fb.hdr::before { opacity: 1; }
 
 .ftrip {

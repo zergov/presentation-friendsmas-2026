@@ -274,7 +274,7 @@
 			if (!grid.children.length) {
 				TREE5.px.forEach((p) => {
 					grid.insertAdjacentHTML("beforeend",
-						`<div class="ic ${isLight(p) ? "light" : "dark"}" style="--c: ${rgbCss(p)}">${p.map((v) => `<span>${v}</span>`).join("")}</div>`);
+						`<div class="ic ${isLight(p) ? "ink-dark" : "ink-light"}" style="--c: ${rgbCss(p)}">${p.map((v) => `<span>${v}</span>`).join("")}</div>`);
 				});
 			}
 		},
